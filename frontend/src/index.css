@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'Courier New', ui-monospace, monospace;
+  --color-paper: #f4ecd8;
+  --color-ink: #1f1b16;
+  --color-polish-red: #dc143c;
+}
