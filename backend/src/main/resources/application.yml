@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: biuro-szyfrow
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/biuro_szyfrow}
+    username: ${DB_USER:biuro}
+    password: ${DB_PASSWORD:biuro}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
