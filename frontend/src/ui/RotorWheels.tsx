@@ -1,5 +1,3 @@
-import { motion } from 'motion/react'
-
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 interface RotorProps {
@@ -12,11 +10,15 @@ interface RotorProps {
 
 function Rotor({ cx, cy, radius, duration, reverse }: RotorProps) {
   return (
-    <motion.g
-      style={{ originX: `${cx}px`, originY: `${cy}px` }}
-      animate={{ rotate: reverse ? -360 : 360 }}
-      transition={{ duration, repeat: Infinity, ease: 'linear' }}
-    >
+    <g>
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        from={`${reverse ? 360 : 0} ${cx} ${cy}`}
+        to={`${reverse ? 0 : 360} ${cx} ${cy}`}
+        dur={`${duration}s`}
+        repeatCount="indefinite"
+      />
       <circle cx={cx} cy={cy} r={radius} fill="rgb(0 0 0 / 0.25)" stroke="currentColor" strokeWidth={2} />
       <circle cx={cx} cy={cy} r={radius - 26} fill="none" stroke="currentColor" strokeWidth={1} strokeDasharray="2 6" />
       <circle cx={cx} cy={cy} r={16} fill="none" stroke="currentColor" strokeWidth={2} />
@@ -40,14 +42,14 @@ function Rotor({ cx, cy, radius, duration, reverse }: RotorProps) {
           </text>
         )
       })}
-    </motion.g>
+    </g>
   )
 }
 
 export function RotorWheels({ className = '', vertical = false }: { className?: string; vertical?: boolean }) {
   if (vertical) {
     return (
-      <svg aria-hidden="true" viewBox="0 0 400 400" className={className}>
+      <svg aria-hidden="true" viewBox="-12 -12 424 424" className={className} overflow="visible">
         <Rotor cx={200} cy={108} radius={84} duration={70} />
         <Rotor cx={106} cy={280} radius={84} duration={100} reverse />
         <Rotor cx={294} cy={280} radius={84} duration={50} />
@@ -55,7 +57,7 @@ export function RotorWheels({ className = '', vertical = false }: { className?: 
     )
   }
   return (
-    <svg aria-hidden="true" viewBox="0 0 900 400" className={className}>
+    <svg aria-hidden="true" viewBox="0 0 900 400" className={className} overflow="visible">
       <Rotor cx={190} cy={200} radius={150} duration={140} />
       <Rotor cx={450} cy={200} radius={150} duration={90} reverse />
       <Rotor cx={710} cy={200} radius={150} duration={60} />

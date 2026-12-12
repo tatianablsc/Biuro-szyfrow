@@ -45,7 +45,7 @@ export function ChapterTitleCard({ chapter, onContinue }: ChapterTitleCardProps)
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 1.2, ease: 'easeOut' }}
-        className="absolute top-1/2 h-px w-2/3 -translate-y-24 bg-cream/20"
+        className="absolute top-1/2 h-px w-2/3 -translate-y-32 bg-cream/20"
       />
       <motion.p
         initial={{ opacity: 0, letterSpacing: '0.1em', filter: 'blur(6px)' }}
@@ -64,7 +64,7 @@ export function ChapterTitleCard({ chapter, onContinue }: ChapterTitleCardProps)
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ delay: 0.4, duration: 1.2, ease: 'easeOut' }}
-        className="absolute top-1/2 h-px w-2/3 translate-y-28 bg-cream/20"
+        className="absolute top-1/2 h-px w-2/3 translate-y-32 bg-cream/20"
       />
       {ready && (
         <motion.p
