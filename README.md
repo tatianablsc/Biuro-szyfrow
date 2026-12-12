@@ -1,4 +1,4 @@
-# Biuro Szyfrów
+# Biuro Szyfrów - En construction
 
 Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en main la machine, puis on refait pas à pas le raisonnement de Marian Rejewski, Jerzy Różycki et Henryk Zygalski, qui ont cassé Enigma dès décembre 1932 au Biuro Szyfrów, le bureau du chiffre polonais.
 
