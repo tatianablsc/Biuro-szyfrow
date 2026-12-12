@@ -39,7 +39,7 @@ export function AnswerForm({ expected, label, onSolved }: AnswerFormProps) {
         Valider
       </button>
       {wrong && (
-        <p role="alert" className="w-full text-sm text-polish-red">
+        <p role="alert" className="w-full text-sm text-[#e0607a]">
           Ce n&apos;est pas ça. Vérifie le réglage et réessaie.
         </p>
       )}

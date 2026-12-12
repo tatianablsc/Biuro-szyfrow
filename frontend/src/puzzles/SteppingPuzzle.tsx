@@ -55,7 +55,7 @@ export function SteppingPuzzle({ onSolved }: PuzzleProps) {
         </button>
       </div>
       {wrong && (
-        <p role="alert" className="text-center text-sm text-polish-red">
+        <p role="alert" className="text-center text-sm text-[#e0607a]">
           Pas tout à fait. Avance frappe par frappe, et regarde quand un rotor passe sur son encoche.
         </p>
       )}

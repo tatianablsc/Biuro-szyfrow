@@ -5,7 +5,7 @@ export interface ChapterInfo {
   historyMd: string
 }
 
-export const PLAYABLE_CHAPTERS = [1, 2, 3]
+export const PLAYABLE_CHAPTERS = [1, 2, 3, 4]
 
 export const CHAPTERS: ChapterInfo[] = [
   {

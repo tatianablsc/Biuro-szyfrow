@@ -1,13 +1,16 @@
 import { CablesPuzzle } from '../puzzles/CablesPuzzle'
 import { CandidatesPuzzle } from '../puzzles/CandidatesPuzzle'
 import { CataloguePuzzle } from '../puzzles/CataloguePuzzle'
+import { BombaPuzzle } from '../puzzles/BombaPuzzle'
 import { ChainPuzzle } from '../puzzles/ChainPuzzle'
 import { CribPuzzle } from '../puzzles/CribPuzzle'
 import { CyclometerPuzzle } from '../puzzles/CyclometerPuzzle'
+import { FemalesPuzzle } from '../puzzles/FemalesPuzzle'
 import { KeySheetPuzzle } from '../puzzles/KeySheetPuzzle'
 import { SteppingPuzzle } from '../puzzles/SteppingPuzzle'
 import { StructurePuzzle } from '../puzzles/StructurePuzzle'
 import type { StoryPuzzle } from '../puzzles/types'
+import { ZygalskiPuzzle } from '../puzzles/ZygalskiPuzzle'
 
 export const CHAPTER_PUZZLES: Record<number, StoryPuzzle[]> = {
   1: [
@@ -113,7 +116,8 @@ export const CHAPTER_PUZZLES: Record<number, StoryPuzzle[]> = {
       note: 'Fait historique : cette propriété est au cœur de la méthode de Rejewski. Elle mènera au cyclomètre et au catalogue du chapitre 3.',
       render: (props) => <CablesPuzzle {...props} />,
     },
-  ],  3: [
+  ],
+  3: [
     {
       id: 'ch3-cyclometre',
       title: 'Le cyclomètre',
@@ -163,6 +167,57 @@ export const CHAPTER_PUZZLES: Record<number, StoryPuzzle[]> = {
       ],
       note: 'Fait historique : le changement de réflecteur, le 1er novembre 1937, a obligé l’équipe à refaire le catalogue. Simplification : ici, les câbles du jour sont donnés.',
       render: (props) => <CandidatesPuzzle {...props} />,
+    },
+  ],
+  4: [
+    {
+      id: 'ch4-femelles',
+      title: 'Les femelles',
+      instructions:
+        'Depuis le 15 septembre 1938, chaque opérateur choisit lui-même une position de départ, l’envoie en clair, puis chiffre deux fois sa clé de message. Parfois, la même lettre apparaît en 1re et 4e position, en 2e et 5e ou en 3e et 6e : on appelle cela une femelle. Sélectionne tous les indicatifs qui en contiennent une.',
+      hints: [
+        'Compare la 1re lettre avec la 4e, la 2e avec la 5e et la 3e avec la 6e.',
+        'Il y a quatre femelles parmi les douze indicatifs.',
+      ],
+      success: [
+        { speaker: 'zygalski', text: 'Une femelle n’apparaît que pour certaines positions des rotors. Chacune nous dit donc quelque chose sur le réglage du jour.' },
+        { speaker: 'zygalski', text: 'Et si on perçait un trou dans une feuille pour chaque position qui peut donner une femelle ?' },
+      ],
+      note: 'Fait historique : le nom « femelle » vient du polonais « samiczka ». Simplification : ici, les messages n’utilisent pas le tableau de connexions.',
+      render: (props) => <FemalesPuzzle {...props} />,
+    },
+    {
+      id: 'ch4-feuilles',
+      title: 'Les feuilles de Zygalski',
+      instructions:
+        'Chaque feuille perforée correspond à un message avec une femelle. Un trou marque une position des rotors capable de produire une femelle. On empile les feuilles en les décalant selon la position envoyée en clair : seul le bon réglage des anneaux laisse passer la lumière à travers toutes les feuilles. Pose les feuilles une à une, puis clique sur le dernier trou éclairé.',
+      hints: [
+        'Chaque nouvelle feuille bouche une partie des trous restants.',
+        'Quand un seul trou reste éclairé, clique dessus.',
+      ],
+      success: [
+        { speaker: 'zygalski', text: 'Il reste un seul trou : le réglage des anneaux du jour. Il a fallu découper des milliers de trous à la lame de rasoir.' },
+        { speaker: 'rejewski', text: 'Les feuilles demandent beaucoup de femelles. Pour aller plus vite avec seulement trois messages, j’ai une autre idée.' },
+      ],
+      note: 'Fait historique : les feuilles perforées ont été mises au point fin 1938, un jeu de 26 feuilles par ordre des rotors. Simplification : le rotor de gauche est fixé et une seule paire de lettres est utilisée.',
+      render: (props) => <ZygalskiPuzzle {...props} />,
+    },
+    {
+      id: 'ch4-bomba',
+      title: 'La bomba',
+      instructions:
+        'La bomba relie trois machines Enigma, réglées avec les écarts entre les positions envoyées en clair. Elle essaie toutes les positions des rotors et s’arrête quand les trois messages donnent une femelle sur la même lettre. Trouve la lettre qui se répète dans les trois indicatifs, puis lance la bomba.',
+      hints: [
+        'La lettre répétée est en 1re et 4e position des trois indicatifs.',
+        'Les trois indicatifs commencent par la même lettre.',
+      ],
+      success: [
+        { speaker: 'rejewski', text: 'Elle s’est arrêtée. Une bomba trouve le réglage en environ deux heures, là où il nous fallait des jours.' },
+        { speaker: 'langer', text: 'Nous en avons fait construire six, une pour chaque ordre des rotors.' },
+        { speaker: 'rozycki', text: 'Mais en décembre, les Allemands ajoutent deux nouveaux rotors. Avec cinq rotors au choix, il faudrait dix fois plus de bombas.' },
+      ],
+      note: 'Fait historique : Rejewski a conçu la bomba à l’automne 1938, et six exemplaires ont été construits. Simplification : la vraie bomba utilisait une lettre non reliée par le tableau de connexions.',
+      render: (props) => <BombaPuzzle {...props} />,
     },
   ],
 }

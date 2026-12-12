@@ -67,7 +67,7 @@ export function StructurePuzzle({ onSolved }: PuzzleProps) {
             ))}
           </div>
           {wrong && (
-            <p role="alert" className="text-sm text-polish-red">
+            <p role="alert" className="text-sm text-[#e0607a]">
               Non. Compte la longueur de chaque cycle trouvé, de la plus grande à la plus petite.
             </p>
           )}

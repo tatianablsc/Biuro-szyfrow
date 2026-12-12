@@ -14,7 +14,7 @@ Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
 
 ## Le mode histoire
 
-Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Le jeu tient dans un écran cadré, sans page qui défile : un bandeau en haut avec le chapitre en cours, la liste des énigmes sur le côté et le mini-jeu au centre. Les documents d'archive sont tapés à la machine, les énigmes résolues reçoivent un tampon en polonais (« Rozszyfrowano »), les indices s'affichent sur des notes adhésives et chaque bouton fait un petit bruit de touche. Les chapitres 1 à 3 sont jouables, les chapitres 4 et 5 arriveront ensuite.
+Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Le jeu tient dans un écran cadré, sans page qui défile : un bandeau en haut avec le chapitre en cours, la liste des énigmes sur le côté et le mini-jeu au centre. Les documents d'archive sont tapés à la machine, les énigmes résolues reçoivent un tampon en polonais (« Rozszyfrowano »), les indices s'affichent sur des notes adhésives et chaque bouton fait un petit bruit de touche. Les chapitres 1 à 4 sont jouables, le chapitre 5 arrivera ensuite.
 
 Le chapitre 1 contient trois mini-jeux :
 
@@ -133,7 +133,7 @@ Le jeu suivra la chronologie réelle en cinq chapitres :
 | 1. La machine | 1930 | Comprendre la machine en l'utilisant |
 | 2. La faille | 1932 | Repérer la clé de message répétée et en déduire les cycles de Rejewski |
 | 3. Le catalogue | Milieu des années 1930 | Comparer les cycles au catalogue du cyclomètre |
-| 4. Les nouvelles méthodes | 1938 | Superposer les feuilles de Zygalski, piloter une bomba simplifiée |
+| 4. Les nouvelles méthodes | 1938 | Repérer les femelles, superposer les feuilles de Zygalski, lancer une bomba |
 | 5. La transmission | Juillet 1939 | La réunion de Pyry avec les Britanniques et les Français |
 
 Avec aussi des comptes, la progression sauvegardée, un défi du jour avec classement, et un mode course à deux joueurs en temps réel.
