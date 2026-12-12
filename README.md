@@ -4,6 +4,8 @@ Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en m
 
 Projet personnel, Bachelor informatique, ECE.
 
+Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
+
 ## Aperçu
 
 <p align="center">
@@ -58,7 +60,7 @@ Avec aussi des comptes, la progression sauvegardée, un défi du jour avec class
 Avancement :
 
 - [x] Phase 0 : mise en place du dépôt, Docker Compose, Flyway, intégration continue
-- [ ] Phase 1 : moteur Enigma, machine interactive, bac à sable, mise en ligne
+- [x] Phase 1 : moteur Enigma, machine interactive, bac à sable, mise en ligne
 - [ ] Phase 2 : moteur Java, comptes, API des énigmes
 - [ ] Phase 3 : chapitres 1 et 2
 - [ ] Phase 4 : chapitres 3 à 5
@@ -71,7 +73,7 @@ Frontend : React, TypeScript, Vite, Tailwind CSS, SVG et Motion pour les animati
 
 Backend : Java 21, Spring Boot 4, PostgreSQL 17 avec Flyway, JUnit 5 et Testcontainers.
 
-Intégration continue avec GitHub Actions.
+GitHub Actions lance les tests à chaque push et met le site en ligne sur GitHub Pages à chaque modification de `main`.
 
 ## Organisation du dépôt
 
