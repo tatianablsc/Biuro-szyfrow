@@ -1,0 +1,20 @@
+CREATE TABLE puzzle (
+    id                BIGSERIAL     PRIMARY KEY,
+    chapter_id        BIGINT        REFERENCES chapter (id) ON DELETE SET NULL,
+    position          SMALLINT      NOT NULL DEFAULT 1,
+    type              VARCHAR(20)   NOT NULL CHECK (type IN ('DECIPHER', 'CYCLES', 'CATALOGUE', 'ZYGALSKI', 'BOMBA')),
+    title             VARCHAR(200)  NOT NULL,
+    instructions      TEXT          NOT NULL,
+    difficulty        SMALLINT      NOT NULL DEFAULT 1 CHECK (difficulty BETWEEN 1 AND 5),
+    secret_reflector  VARCHAR(1)    NOT NULL,
+    secret_rotors     VARCHAR(20)   NOT NULL,
+    secret_rings      VARCHAR(3)    NOT NULL,
+    secret_start      VARCHAR(3)    NOT NULL,
+    secret_plugboard  VARCHAR(40)   NOT NULL DEFAULT '',
+    plaintext         TEXT          NOT NULL,
+    ciphertext        TEXT          NOT NULL,
+    solution          TEXT          NOT NULL,
+    hints             TEXT[]        NOT NULL DEFAULT '{}',
+    created_at        TIMESTAMPTZ   NOT NULL DEFAULT now(),
+    UNIQUE (chapter_id, position)
+);

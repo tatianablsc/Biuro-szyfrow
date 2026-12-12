@@ -63,6 +63,21 @@ L'API permet de créer un compte et de se connecter. Le serveur renvoie alors un
 
 Les mots de passe sont enregistrés hachés avec BCrypt, jamais en clair. Il y a deux rôles, joueur et administrateur. Le compte administrateur est créé au démarrage si les variables `ADMIN_USERNAME` et `ADMIN_PASSWORD` sont définies.
 
+## Chapitres et énigmes
+
+Les chapitres et les énigmes sont servis par l'API. On peut les consulter et répondre sans compte.
+
+| Route | Accès | Ce qu'elle fait |
+|---|---|---|
+| `GET /api/chapters` | Tout le monde | Liste les cinq chapitres |
+| `GET /api/chapters/{numéro}` | Tout le monde | Texte historique du chapitre et liste de ses énigmes |
+| `GET /api/puzzles/{id}` | Tout le monde | Consigne et message chiffré d'une énigme |
+| `GET /api/puzzles/{id}/hints/{n}` | Tout le monde | Indice n° n |
+| `POST /api/puzzles/{id}/answer` | Tout le monde | Vérifie une réponse et renvoie seulement juste ou faux |
+| `/api/admin/puzzles` et `/api/admin/chapters` | Administrateur | Créer, modifier et supprimer les énigmes, modifier le texte des chapitres |
+
+Le réglage secret d'une énigme (réflecteur, rotors, anneaux, position de départ, câbles) et sa solution ne quittent jamais le serveur. Quand un administrateur crée une énigme, il donne le réglage et le texte clair, et c'est le moteur Java qui calcule le message chiffré. Un test appelle toutes les routes publiques et vérifie qu'aucune réponse ne contient le réglage ou la solution.
+
 ## Ce qui est prévu
 
 Le jeu suivra la chronologie réelle en cinq chapitres :
@@ -103,6 +118,7 @@ biuro-szyfrow/
 │   └── src/main/java/pl/biuroszyfrow/
 │       ├── account/  Comptes, connexion et rôles
 │       ├── enigma/   Moteur Enigma en Java
+│       ├── game/     Chapitres, énigmes et vérification des réponses
 │       └── security/ Configuration de Spring Security et des jetons
 ├── frontend/         Site React
 │   └── src/
