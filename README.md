@@ -30,7 +30,7 @@ Chaque chapitre s'ouvre sur un écran noir avec son numéro, puis un document d'
   <img src="docs/captures/dialogue.jpg" width="49%" alt="Un dialogue avec Marian Rejewski" />
 </p>
 
-Chaque énigme est un petit jeu différent. En cas de blocage, on peut demander jusqu'à trois indices : un des cryptologues les donne à voix haute, puis ils restent notés dans un carnet.
+Chaque énigme est un petit jeu différent. En cas de blocage, on peut demander jusqu'à trois indices : chaque indice s'affiche dans la barre de dialogue, au nom d'un des cryptologues, puis reste noté dans un carnet d'indices sous la consigne.
 
 | Chapitre | Période | Les énigmes |
 |---|---|---|
