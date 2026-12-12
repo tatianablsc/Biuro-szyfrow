@@ -57,7 +57,7 @@ export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
         C&apos;est cette position
       </button>
       {wrong && (
-        <p role="alert" className="text-sm text-polish-red">
+        <p role="alert" className="text-sm text-[#e0607a]">
           Les lampes ne donnent pas la structure cherchée à cette position.
         </p>
       )}

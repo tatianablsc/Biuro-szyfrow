@@ -45,7 +45,7 @@ export function CablesPuzzle({ onSolved }: PuzzleProps) {
           ))}
         </div>
         {wrong && (
-          <p role="alert" className="text-sm text-polish-red">
+          <p role="alert" className="text-sm text-[#e0607a]">
             Regarde bien : les lettres bougent, mais compte les longueurs.
           </p>
         )}

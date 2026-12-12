@@ -21,7 +21,7 @@ export interface CatalogueMachine {
   reflector: ReflectorName
 }
 
-export function characteristicAt(machine: CatalogueMachine, ground: Positions): string {
+export function singlesAt(machine: CatalogueMachine, ground: Positions): number[][] {
   const forward = machine.rotors.map((name) => toNumbers(ROTORS[name].wiring))
   const backward = forward.map(inverse)
   const reflector = toNumbers(REFLECTORS[machine.reflector].wiring)
@@ -43,6 +43,11 @@ export function characteristicAt(machine: CatalogueMachine, ground: Positions): 
     }
     singles.push(permutation)
   }
+  return singles
+}
+
+export function characteristicAt(machine: CatalogueMachine, ground: Positions): string {
+  const singles = singlesAt(machine, ground)
   return [0, 1, 2]
     .map((pair) => structureOf(singles[pair].map((value) => singles[pair + 3][value])))
     .join(' / ')

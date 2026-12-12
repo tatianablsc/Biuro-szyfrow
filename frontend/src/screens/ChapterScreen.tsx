@@ -135,9 +135,6 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
               </button>
             )}
           </div>
-          <p className="px-1 text-xs leading-relaxed text-paper/45">
-            Simplification pour le jeu : les dialogues sont imaginés. Les personnes et les faits qu&apos;ils racontent sont réels.
-          </p>
         </aside>
 
         <main className="min-w-0">

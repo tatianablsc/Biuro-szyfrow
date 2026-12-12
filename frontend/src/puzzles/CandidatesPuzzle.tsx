@@ -24,7 +24,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
           const key = id(candidate)
           const result = tried[key]
           return (
-            <li key={key} className="flex flex-wrap items-center gap-3 btn-secondary px-4 py-2">
+            <li key={key} className="card flex flex-wrap items-center gap-3 px-4 py-3">
               <span className="font-mono">
                 Rotors {candidate.order.join('-')} · position {candidate.ground}
               </span>
@@ -42,7 +42,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
                   type="button"
                   aria-label={`Choisir ${candidate.order.join('-')} ${candidate.ground}`}
                   onClick={() => (isDoubled(result) ? onSolved() : setWrong(true))}
-                  className="ml-auto bg-polish-red px-3 py-1 text-sm text-white"
+                  className="btn-primary ml-auto px-3 py-1 text-sm"
                 >
                   C&apos;est le réglage du jour
                 </button>
@@ -52,7 +52,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
         })}
       </ul>
       {wrong && (
-        <p role="alert" className="text-sm text-polish-red">
+        <p role="alert" className="text-sm text-[#e0607a]">
           Non : avec le bon réglage, la clé du message apparaît deux fois de suite.
         </p>
       )}

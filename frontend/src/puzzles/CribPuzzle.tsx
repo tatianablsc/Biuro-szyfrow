@@ -58,7 +58,7 @@ export function CribPuzzle({ onSolved }: PuzzleProps) {
         </button>
       </div>
       {wrong && (
-        <p role="alert" className="text-sm text-polish-red">
+        <p role="alert" className="text-sm text-[#e0607a]">
           Impossible : une lettre rouge serait chiffrée en elle-même, et Enigma ne le fait jamais.
         </p>
       )}

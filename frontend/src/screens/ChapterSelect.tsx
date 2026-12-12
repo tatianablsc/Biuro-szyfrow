@@ -37,7 +37,7 @@ export function ChapterSelect({ chapters, onOpen }: ChapterSelectProps) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
       <p className="mb-6 max-w-2xl text-sm leading-relaxed text-paper/65">
-        Chaque dossier raconte une étape du travail du Biuro Szyfrów. Les énigmes s&apos;ouvrent dans l&apos;ordre.
+        Chaque dossier raconte une étape du travail du Biuro Szyfrów. Les énigmes s&apos;ouvrent dans l&apos;ordre. Les dialogues sont imaginés, mais les personnes et les faits qu&apos;ils racontent sont réels.
       </p>
       <ol className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {chapters.map((chapter, index) => {
