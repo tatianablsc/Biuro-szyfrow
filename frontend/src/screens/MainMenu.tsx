@@ -44,7 +44,7 @@ export function MainMenu({ items, onSelect }: MainMenuProps) {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="grid flex-1 items-center gap-10 px-8 py-10 lg:grid-cols-[1.1fr_1fr] lg:px-16">
+      <div className="grid flex-1 items-center gap-10 px-8 py-10 md:grid-cols-[1.1fr_1fr] lg:px-16">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="space-y-10">
           <div className="space-y-5">
             <span className="chip">Warszawa · 1932</span>
@@ -104,15 +104,13 @@ export function MainMenu({ items, onSelect }: MainMenuProps) {
               })}
             </ul>
           </nav>
-
-          <p className="text-xs tracking-[0.2em] text-paper/40">↑ ↓ pour choisir · Entrée pour valider</p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="relative hidden aspect-square w-full max-w-lg justify-self-center lg:block"
+          className="relative order-first aspect-square w-full max-w-[16rem] justify-self-center md:order-none md:max-w-lg"
         >
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgb(220_20_60_/_0.22),transparent_65%)]" />
           <div className="absolute inset-[8%] rounded-full border border-ink/10 bg-[radial-gradient(circle_at_35%_30%,#2a2830,#131318_70%)] shadow-[inset_0_2px_0_rgb(255_255_255_/_0.06),0_30px_60px_rgb(0_0_0_/_0.6)]" />
