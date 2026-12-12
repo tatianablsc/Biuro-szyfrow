@@ -1,8 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-mono: 'Courier New', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display: 'Special Elite', 'Courier New', monospace;
   --color-paper: #f4ecd8;
   --color-ink: #1f1b16;
   --color-polish-red: #dc143c;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #2b251d 0%, transparent 60%),
+    var(--color-ink);
+}
+
+text.font-display {
+  font-family: var(--font-display);
 }

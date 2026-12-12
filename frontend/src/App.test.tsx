@@ -16,4 +16,9 @@ describe('App', () => {
       'Henryk Zygalski',
     ])
   })
+
+  it('affiche la machine Enigma', () => {
+    render(<App />)
+    expect(screen.getByRole('application', { name: 'Machine Enigma' })).toBeInTheDocument()
+  })
 })

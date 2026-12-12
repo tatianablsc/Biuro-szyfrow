@@ -4,6 +4,17 @@ Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en m
 
 Projet personnel, Bachelor informatique, ECE.
 
+## La machine
+
+La machine Enigma est dessinée en SVG et réagit à chaque frappe.
+
+| Partie | Ce qu'on peut faire |
+|---|---|
+| **Rotors** | Les tourner avec les flèches. Ils avancent à chaque frappe, avec le double pas du rotor du milieu. |
+| **Clavier et lampes** | Taper sur le clavier de l'ordinateur ou cliquer sur les touches. La lampe reste allumée tant que la touche est enfoncée. |
+| **Tableau de connexions** | Brancher un câble en cliquant sur deux prises, le débrancher en cliquant sur l'une d'elles. |
+| **Trajet du courant** | Voir la lettre à chaque étape : tableau, trois rotors, réflecteur, puis le retour jusqu'à la lampe. |
+
 ## Le moteur Enigma
 
 Le moteur est écrit en TypeScript, sans dépendance, dans `frontend/src/enigma`. Il reprend les câblages historiques des rotors I à V et des réflecteurs A, B et C.
@@ -44,7 +55,7 @@ Avancement :
 
 ## Technologies
 
-Frontend : React, TypeScript, Vite, Tailwind CSS, Vitest et Testing Library pour les tests.
+Frontend : React, TypeScript, Vite, Tailwind CSS, SVG et Motion pour les animations, Vitest et Testing Library pour les tests.
 
 Backend : Java 21, Spring Boot 4, PostgreSQL 17 avec Flyway, JUnit 5 et Testcontainers.
 
@@ -57,7 +68,8 @@ biuro-szyfrow/
 ├── backend/          API Spring Boot
 ├── frontend/         Site React
 │   └── src/
-│       └── enigma/   Moteur Enigma
+│       ├── enigma/   Moteur Enigma
+│       └── machine/  Machine en SVG
 ├── test-vectors/     Messages de référence communs aux deux moteurs
 └── docker-compose.yml
 ```
