@@ -31,9 +31,16 @@ Sous la machine, des fiches expliquent le contexte historique. Chaque fiche indi
 
 ## Le moteur Enigma
 
-Le moteur est écrit en TypeScript, sans dépendance, dans `frontend/src/enigma`. Il reprend les câblages historiques des rotors I à V et des réflecteurs A, B et C.
+Le moteur existe en deux versions qui donnent exactement les mêmes résultats :
 
-Pour vérifier qu'il est juste, les tests chiffrent des messages dont on connaît le résultat. Ils sont rangés dans `test-vectors/enigma-reference-messages.json`, pour que le futur moteur Java soit testé avec exactement les mêmes messages :
+| Version | Dossier | Rôle |
+|---|---|---|
+| **TypeScript** | `frontend/src/enigma` | Fait tourner la machine dans le navigateur |
+| **Java** | `backend/src/main/java/pl/biuroszyfrow/enigma` | Prépare les messages des énigmes et vérifie les réponses côté serveur |
+
+Les deux reprennent les câblages historiques des rotors I à V et des réflecteurs A, B et C.
+
+Pour vérifier qu'ils sont justes, les tests chiffrent des messages dont on connaît le résultat. Ils sont rangés dans `test-vectors/enigma-reference-messages.json` et les deux moteurs sont testés avec ce même fichier :
 
 | Message | Réglage |
 |---|---|
@@ -41,7 +48,7 @@ Pour vérifier qu'il est juste, les tests chiffrent des messages dont on connaî
 | Exemple du manuel de 1930 | Rotors II-I-III, réflecteur A, anneaux 24-13-22, 6 câbles, départ ABL |
 | Message de l'opération Barbarossa (1941) | Rotors II-IV-V, réflecteur B, anneaux 02-21-12, 10 câbles, départ BLA |
 
-D'autres tests vérifient le double pas (ADU, ADV, AEW, BFX), le tour complet des rotors en 16 900 frappes, et qu'une lettre n'est jamais chiffrée en elle-même.
+D'autres tests vérifient le double pas (ADU, ADV, AEW, BFX), le tour complet des rotors en 16 900 frappes, et qu'une lettre n'est jamais chiffrée en elle-même. Chaque message est aussi déchiffré, pour vérifier qu'on retrouve bien le texte d'origine.
 
 ## Ce qui est prévu
 
@@ -80,6 +87,8 @@ GitHub Actions lance les tests à chaque push et met le site en ligne sur GitHub
 ```
 biuro-szyfrow/
 ├── backend/          API Spring Boot
+│   └── src/main/java/pl/biuroszyfrow/
+│       └── enigma/   Moteur Enigma en Java
 ├── frontend/         Site React
 │   └── src/
 │       ├── enigma/   Moteur Enigma
