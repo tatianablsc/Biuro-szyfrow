@@ -1,74 +1,108 @@
 # Biuro Szyfrów
 
-**Break the Enigma code the way the Polish mathematicians did.**
+Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en main la machine, puis on refait pas à pas le raisonnement de Marian Rejewski, Jerzy Różycki et Henryk Zygalski, qui ont cassé Enigma dès décembre 1932 au Biuro Szyfrów, le bureau du chiffre polonais.
 
-Biuro Szyfrów is a web game about the Polish cryptanalysis of the Enigma machine. Players use a faithful Enigma simulator, then rediscover step by step the methods invented in Warsaw in the 1930s: Rejewski's cycles, the cyclometer and its catalogue, Zygalski's perforated sheets and the bomba.
+Projet personnel, Bachelor informatique, ECE.
 
-## Historical context
+## Le moteur Enigma
 
-In December 1932, Marian Rejewski, a mathematician at the Polish Cipher Bureau (Biuro Szyfrów), reconstructed the internal wiring of the German military Enigma using permutation theory, helped by documents obtained by French intelligence. With Jerzy Różycki and Henryk Zygalski, he then built methods and machines to recover the daily keys. In July 1939, five weeks before the war, Poland shared these results with French and British intelligence, laying the groundwork for the later work at Bletchley Park.
+Le moteur est écrit en TypeScript, sans dépendance, dans `frontend/src/enigma`. Il reprend les câblages historiques des rotors I à V et des réflecteurs A, B et C.
 
-## Tech stack
+Pour vérifier qu'il est juste, les tests chiffrent des messages dont on connaît le résultat. Ils sont rangés dans `test-vectors/enigma-reference-messages.json`, pour que le futur moteur Java soit testé avec exactement les mêmes messages :
 
-| Layer | Technologies |
+| Message | Réglage |
 |---|---|
-| Frontend | React, TypeScript, Vite, Tailwind CSS, SVG, Canvas, Framer Motion |
-| Backend | Java 21, Spring Boot 4, Spring Security, JWT, WebSockets |
-| Database | PostgreSQL 17, Flyway |
-| Tests | JUnit 5, Testcontainers, Vitest, Testing Library, Playwright |
-| Tooling | Docker Compose, GitHub Actions |
+| `AAAAA` donne `BDZGO` | Rotors I-II-III, réflecteur B, tout sur A |
+| Exemple du manuel de 1930 | Rotors II-I-III, réflecteur A, anneaux 24-13-22, 6 câbles, départ ABL |
+| Message de l'opération Barbarossa (1941) | Rotors II-IV-V, réflecteur B, anneaux 02-21-12, 10 câbles, départ BLA |
 
-## Project structure
+D'autres tests vérifient le double pas (ADU, ADV, AEW, BFX), le tour complet des rotors en 16 900 frappes, et qu'une lettre n'est jamais chiffrée en elle-même.
+
+## Ce qui est prévu
+
+Le jeu suivra la chronologie réelle en cinq chapitres :
+
+| Chapitre | Période | Ce que fait le joueur |
+|---|---|---|
+| 1. La machine | 1930 | Comprendre la machine en l'utilisant |
+| 2. La faille | 1932 | Repérer la clé de message répétée et en déduire les cycles de Rejewski |
+| 3. Le catalogue | Milieu des années 1930 | Comparer les cycles au catalogue du cyclomètre |
+| 4. Les nouvelles méthodes | 1938 | Superposer les feuilles de Zygalski, piloter une bomba simplifiée |
+| 5. La transmission | Juillet 1939 | La réunion de Pyry avec les Britanniques et les Français |
+
+Avec aussi des comptes, la progression sauvegardée, un défi du jour avec classement, et un mode course à deux joueurs en temps réel.
+
+Avancement :
+
+- [x] Phase 0 : mise en place du dépôt, Docker Compose, Flyway, intégration continue
+- [ ] Phase 1 : moteur Enigma, machine interactive, bac à sable, mise en ligne
+- [ ] Phase 2 : moteur Java, comptes, API des énigmes
+- [ ] Phase 3 : chapitres 1 et 2
+- [ ] Phase 4 : chapitres 3 à 5
+- [ ] Phase 5 : défi du jour, mode course, profil
+- [ ] Phase 6 : finitions, tests de bout en bout, version anglaise
+
+## Technologies
+
+Frontend : React, TypeScript, Vite, Tailwind CSS, Vitest et Testing Library pour les tests.
+
+Backend : Java 21, Spring Boot 4, PostgreSQL 17 avec Flyway, JUnit 5 et Testcontainers.
+
+Intégration continue avec GitHub Actions.
+
+## Organisation du dépôt
 
 ```
 biuro-szyfrow/
-├── backend/              Spring Boot REST API
-├── frontend/             React + TypeScript single-page app
-├── docker-compose.yml    Local PostgreSQL database
-└── .github/workflows/    Continuous integration
+├── backend/          API Spring Boot
+├── frontend/         Site React
+│   └── src/
+│       └── enigma/   Moteur Enigma
+├── test-vectors/     Messages de référence communs aux deux moteurs
+└── docker-compose.yml
 ```
 
-## Getting started
+## Prérequis
 
-Requirements: Git, Java 21, Node.js 22, Docker.
+- **Node.js** 22 ou plus récent, pour le frontend.
+- **Java 21**, pour le backend.
+- **Docker**, pour la base PostgreSQL et les tests du backend.
 
-```bash
-git clone https://github.com/tatianablsc/biuro-szyfrow.git
-cd biuro-szyfrow
-cp .env.example .env
-docker compose up -d
-```
+## Lancer le projet
 
-Backend (http://localhost:8080/actuator/health):
+1. Récupérer le dépôt :
 
-```bash
-cd backend
-./mvnw spring-boot:run
-```
+   ```bash
+   git clone https://github.com/tatianablsc/biuro-szyfrow.git
+   cd biuro-szyfrow
+   ```
 
-Frontend (http://localhost:5173):
+2. Lancer le frontend, puis ouvrir http://localhost:5173 :
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+3. Pour le backend, copier `.env.example` en `.env`, démarrer la base, puis l'API (http://localhost:8080/actuator/health) :
+
+   ```bash
+   docker compose up -d
+   cd backend
+   ./mvnw spring-boot:run
+   ```
 
 ## Tests
 
 ```bash
-cd backend && ./mvnw verify
-cd frontend && npm test
+cd frontend
+npm test
 ```
 
-Backend tests start a real PostgreSQL database in a container with Testcontainers, so Docker must be running. Every push runs the backend and frontend test suites on GitHub Actions.
+```bash
+cd backend
+./mvnw verify
+```
 
-## Roadmap
-
-- [x] Phase 0: project setup (monorepo, Docker Compose, Flyway, CI)
-- [ ] Phase 1: the Enigma machine (TypeScript engine, interactive SVG machine, first deployment)
-- [ ] Phase 2: backend and accounts (Java engine, JWT, puzzles API, progress)
-- [ ] Phase 3: story mode, chapters 1 and 2 (Rejewski's cycles)
-- [ ] Phase 4: chapters 3 to 5 (cyclometer, Zygalski sheets, bomba)
-- [ ] Phase 5: social and real time (daily challenge, races, badges)
-- [ ] Phase 6: polish (end-to-end tests, responsive UI, full English version)
+Les tests du backend démarrent une vraie base PostgreSQL avec Testcontainers : Docker doit être lancé. GitHub Actions lance les deux suites de tests à chaque push.

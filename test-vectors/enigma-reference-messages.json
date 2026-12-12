@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Rotors I-II-III, réflecteur B, tout sur A",
+    "source": "Vérification classique utilisée par la plupart des simulateurs",
+    "reflector": "B",
+    "rotors": [
+      "I",
+      "II",
+      "III"
+    ],
+    "rings": "AAA",
+    "start": "AAA",
+    "plugboard": "",
+    "plaintext": "AAAAA",
+    "ciphertext": "BDZGO"
+  },
+  {
+    "name": "Exemple du manuel d’utilisation de 1930",
+    "source": "Gebrauchsanleitung für die Chiffriermaschine Enigma, 1930",
+    "reflector": "A",
+    "rotors": [
+      "II",
+      "I",
+      "III"
+    ],
+    "rings": "XMV",
+    "start": "ABL",
+    "plugboard": "AM FI NV PS TU WZ",
+    "plaintext": "FEINDLIQEINFANTERIEKOLONNEBEOBAQTETXANFANGSUEDAUSGANGBAERWALDEXENDEDREIKMOSTWAERTSNEUSTADT",
+    "ciphertext": "GCDSEAHUGWTQGRKVLFGXUCALXVYMIGMMNMFDXTGNVHVRMMEVOUYFZSLRHDRRXFJWCFHUHMUNZEFRDISIKBGPMYVXUZ"
+  },
+  {
+    "name": "Message de l’opération Barbarossa, 7 juillet 1941",
+    "source": "Message de l’armée allemande, première partie, publié par les historiens d’Enigma",
+    "reflector": "B",
+    "rotors": [
+      "II",
+      "IV",
+      "V"
+    ],
+    "rings": "BUL",
+    "start": "BLA",
+    "plugboard": "AV BS CG DL FU HZ IN KM OW RX",
+    "plaintext": "AUFKLXABTEILUNGXVONXKURTINOWAXKURTINOWAXNORDWESTLXSEBEZXSEBEZXUAFFLIEGERSTRASZERIQTUNGXDUBROWKIXDUBROWKIXOPOTSCHKAXOPOTSCHKAXUMXEINSAQTDREINULLXUHRANGETRETENXANGRIFFXINFXRGTX",
+    "ciphertext": "EDPUDNRGYSZRCXNUYTPOMRMBOFKTBZREZKMLXLVEFGUEYSIOZVEQMIKUBPMMYLKLTTDEISMDICAGYKUACTCDOMOHWXMUUIAUBSTSLRNBZSZWNRFXWFYSSXJZVIJHIDISHPRKLKAYUPADTXQSPINQMATLPIFSVKDASCTACDPBOPVHJK"
+  }
+]
