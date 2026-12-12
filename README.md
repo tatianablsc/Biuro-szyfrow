@@ -16,6 +16,26 @@ Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
 
 Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Les chapitres 1 et 2 sont en cours de construction, les chapitres 3 à 5 arriveront ensuite.
 
+Le chapitre 1 contient trois mini-jeux :
+
+| Énigme | Ce que fait le joueur |
+|---|---|
+| **La feuille de clés** | Régler les rotors d'après une feuille de clés et déchiffrer un message sur la machine |
+| **Le double pas** | Prévoir la position des rotors après quelques frappes, en tenant compte des encoches |
+| **Jamais elle-même** | Faire glisser un mot probable sous un message chiffré pour trouver la seule place où aucune lettre ne tombe sur elle-même |
+
+Le chapitre 2 refait le raisonnement de Marian Rejewski sur les clés de message répétées :
+
+| Énigme | Ce que fait le joueur |
+|---|---|
+| **Une lettre en appelle une autre** | Suivre la 1re et la 4e lettre des indicatifs interceptés pour former un cycle |
+| **La structure des cycles** | Faire apparaître tous les cycles du jour et donner leur structure |
+| **Les câbles ne changent rien** | Constater que le tableau de connexions change les lettres des cycles, mais jamais leur longueur |
+
+Le calcul des cycles est dans `frontend/src/enigma/cycles.ts`. Ses tests vérifient les deux propriétés utilisées par Rejewski : les cycles vont par paires de même longueur, et leur structure ne dépend pas du tableau de connexions.
+
+Chaque énigme propose des indices progressifs. Tant que le backend n'est pas en ligne, les énigmes résolues sont gardées dans le navigateur (`localStorage`) et les réponses sont vérifiées côté navigateur.
+
 Les chapitres sont chargés depuis l'API si la variable `VITE_API_URL` est définie. Sinon, le site utilise une copie intégrée, ce qui permet de jouer sans backend.
 
 ## La machine
