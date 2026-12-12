@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
 
@@ -29,7 +30,7 @@ public final class GameDtos {
     }
 
     public record PuzzleView(long id, Integer chapterNumber, int position, PuzzleType type, String title,
-                             String instructions, String ciphertext, int difficulty, int hintCount) {
+                             String instructions, String ciphertext, JsonNode config, int difficulty, int hintCount) {
     }
 
     public record HintView(int index, String text, int hintCount) {
@@ -38,7 +39,7 @@ public final class GameDtos {
     public record AnswerRequest(@NotNull(message = "La réponse est obligatoire.") String answer) {
     }
 
-    public record AnswerResult(boolean correct) {
+    public record AnswerResult(boolean correct, Integer score) {
     }
 
     public record ChapterRequest(
@@ -54,19 +55,20 @@ public final class GameDtos {
             @NotBlank(message = "Le titre est obligatoire.") @Size(max = 200) String title,
             @NotBlank(message = "La consigne est obligatoire.") String instructions,
             @Min(1) @Max(5) int difficulty,
-            @NotBlank @Pattern(regexp = "[ABC]", message = "Le réflecteur est A, B ou C.") String reflector,
-            @NotBlank(message = "Les rotors sont obligatoires.") String rotors,
-            @NotBlank @Pattern(regexp = "[A-Za-z]{3}", message = "Les anneaux s'écrivent avec trois lettres.") String rings,
-            @NotBlank @Pattern(regexp = "[A-Za-z]{3}", message = "La position de départ s'écrit avec trois lettres.") String start,
+            @Pattern(regexp = "[ABC]", message = "Le réflecteur est A, B ou C.") String reflector,
+            String rotors,
+            @Pattern(regexp = "[A-Za-z]{3}", message = "Les anneaux s'écrivent avec trois lettres.") String rings,
+            @Pattern(regexp = "[A-Za-z]{3}", message = "La position de départ s'écrit avec trois lettres.") String start,
             String plugboard,
-            @NotBlank(message = "Le texte clair est obligatoire.") String plaintext,
+            String plaintext,
             String solution,
+            JsonNode config,
             List<String> hints) {
     }
 
     public record AdminPuzzleView(long id, Integer chapterNumber, int position, PuzzleType type, String title,
                                   String instructions, int difficulty, String reflector, String rotors, String rings,
                                   String start, String plugboard, String plaintext, String ciphertext, String solution,
-                                  List<String> hints) {
+                                  JsonNode config, List<String> hints) {
     }
 }

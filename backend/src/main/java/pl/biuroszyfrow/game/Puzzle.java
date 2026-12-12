@@ -46,25 +46,25 @@ public class Puzzle {
     @Column(nullable = false)
     private short difficulty;
 
-    @Column(name = "secret_reflector", nullable = false, length = 1)
+    @Column(name = "secret_reflector", length = 1)
     private String secretReflector;
 
-    @Column(name = "secret_rotors", nullable = false, length = 20)
+    @Column(name = "secret_rotors", length = 20)
     private String secretRotors;
 
-    @Column(name = "secret_rings", nullable = false, length = 3)
+    @Column(name = "secret_rings", length = 3)
     private String secretRings;
 
-    @Column(name = "secret_start", nullable = false, length = 3)
+    @Column(name = "secret_start", length = 3)
     private String secretStart;
 
-    @Column(name = "secret_plugboard", nullable = false, length = 40)
+    @Column(name = "secret_plugboard", length = 40)
     private String secretPlugboard;
 
-    @Column(nullable = false)
+    @Column
     private String plaintext;
 
-    @Column(nullable = false)
+    @Column
     private String ciphertext;
 
     @Column(nullable = false)
@@ -73,6 +73,10 @@ public class Puzzle {
     @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(nullable = false, columnDefinition = "text[]")
     private List<String> hints = new ArrayList<>();
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false, columnDefinition = "jsonb")
+    private String config = "{}";
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
@@ -183,6 +187,18 @@ public class Puzzle {
 
     public void setSolution(String solution) {
         this.solution = solution;
+    }
+
+    public String getConfig() {
+        return config;
+    }
+
+    public void setConfig(String config) {
+        this.config = config;
+    }
+
+    public boolean usesMachine() {
+        return secretReflector != null;
     }
 
     public List<String> getHints() {

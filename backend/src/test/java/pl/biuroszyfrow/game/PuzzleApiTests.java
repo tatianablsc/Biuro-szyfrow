@@ -155,6 +155,36 @@ class PuzzleApiTests {
     }
 
     @Test
+    void puzzlesCanBeMiniGamesWithoutTheMachine() throws Exception {
+        String miniGame = """
+                {"chapterNumber": 5, "position": 1, "type": "DIALOGUE", "title": "La réunion de Pyry",
+                 "instructions": "Retrouve l'année de la réunion.", "difficulty": 1, "solution": "1939",
+                 "config": {"characters": ["Rejewski", "Langer"], "layout": "foret"}}
+                """;
+        String body = mockMvc.perform(post("/api/admin/puzzles").header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON).content(miniGame))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long id = ((Number) JsonPath.read(body, "$.id")).longValue();
+        mockMvc.perform(get("/api/puzzles/" + id))
+                .andExpect(jsonPath("$.type").value("DIALOGUE"))
+                .andExpect(jsonPath("$.ciphertext").doesNotExist())
+                .andExpect(jsonPath("$.config.characters[1]").value("Langer"));
+        answer(id, " 1939 ").andExpect(jsonPath("$.correct").value(true));
+        answer(id, "1938").andExpect(jsonPath("$.correct").value(false));
+    }
+
+    @Test
+    void puzzleWithoutMachineNeedsASolution() throws Exception {
+        mockMvc.perform(post("/api/admin/puzzles").header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"position\": 1, \"type\": \"DIALOGUE\", \"title\": \"Sans réponse\", "
+                                + "\"instructions\": \"Rien.\", \"difficulty\": 1}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Une énigme sans machine doit avoir une solution."));
+    }
+
+    @Test
     void adminCanEditAChapterText() throws Exception {
         mockMvc.perform(put("/api/admin/chapters/2").header("Authorization", "Bearer " + adminToken)
                         .contentType(MediaType.APPLICATION_JSON)
