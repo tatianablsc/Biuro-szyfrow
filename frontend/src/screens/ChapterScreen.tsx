@@ -148,6 +148,7 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
               onSolved={() => solve(open)}
               onNext={() => setOpen(open + 1)}
               onBack={() => setOpen(null)}
+              onHint={(line) => setDialogue([line])}
             />
           ) : (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
@@ -166,7 +167,7 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
 
               {done ? (
                 <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
-                  <p className="font-display text-xl text-[#f0b429]">Chapitre terminé. Bravo !</p>
+                  <p className="font-display text-xl text-[#7cc074]">Chapitre terminé. Bravo !</p>
                   <Stamp text="Rozwiązane" color="green" rotate={-6} animated sound className="" />
                 </div>
               ) : (

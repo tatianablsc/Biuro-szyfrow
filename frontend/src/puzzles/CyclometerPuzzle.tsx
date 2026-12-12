@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { mod, toLetter } from '../enigma/alphabet'
-import { CYCLOMETER_ANSWER, CYCLOMETER_TARGET, cyclometerReading } from './chapter3Data'
+import { ALPHABET, mod, toLetter } from '../enigma/alphabet'
+import { CYCLOMETER_ANSWER, CYCLOMETER_TARGET, cyclometerCycles } from './chapter3Data'
+
+const LAMP_COLORS = ['#e0607a', '#7cc0e0', '#e0c27c', '#9bd48f', '#c39bd3', '#e8e6e3', '#e09a6d', '#7fc8c0', '#d4d48f', '#a3a3f0', '#f0a3c8', '#8fd4c0', '#c0c0c0']
 import type { PuzzleProps } from './types'
 
 export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
   const [right, setRight] = useState(0)
   const [wrong, setWrong] = useState(false)
-  const reading = cyclometerReading(right).split('.').map(Number)
+  const cycles = cyclometerCycles(right)
+  const colorOf = (letter: string) => LAMP_COLORS[cycles.findIndex((cycle) => cycle.includes(letter)) % LAMP_COLORS.length]
 
   const turn = (delta: number) => {
     setRight(mod(right + delta, 26))
@@ -36,14 +39,18 @@ export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
         </div>
         <div className="space-y-2">
           <p className="text-xs tracking-[0.3em] text-paper/60 uppercase">Lampes du cyclomètre</p>
-          <div className="flex flex-wrap items-end gap-1" aria-label={`Cycles lus : ${reading.join(' ')}`}>
-            {reading.map((length, index) => (
-              <span key={index} className="flex w-6 flex-col items-center gap-1">
-                <span className="w-4 bg-[#f0b429]" style={{ height: `${length * 6}px` }} />
-                <span className="text-xs text-paper/70">{length}</span>
+          <div className="grid grid-cols-13 gap-1.5" aria-label="Lampes du cyclomètre">
+            {ALPHABET.split('').map((letter) => (
+              <span
+                key={letter}
+                className="grid h-8 place-items-center rounded-full border text-xs font-mono"
+                style={{ color: colorOf(letter), borderColor: colorOf(letter), boxShadow: `0 0 10px ${colorOf(letter)}55` }}
+              >
+                {letter}
               </span>
             ))}
           </div>
+          <p className="text-xs text-paper/50">Chaque couleur correspond à un cycle. Compte les lampes de chaque couleur.</p>
           <p className="text-sm text-paper/60">
             Cherchée : <strong className="text-paper">{CYCLOMETER_TARGET.split('.').join(' · ')}</strong>
           </p>

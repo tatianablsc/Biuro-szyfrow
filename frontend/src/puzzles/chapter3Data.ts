@@ -97,3 +97,8 @@ export function lookUp(built: Catalogue[], characteristic: string): CatalogueEnt
     })),
   )
 }
+
+export function cyclometerCycles(right: number): string[] {
+  const settings: MachineSettings = { reflector: 'B', rotors: CYCLOMETER_ORDER, rings: [0, 0, 0], plugboard: [] }
+  return cyclesOf(dailyProducts(settings, [0, 0, right])[0])
+}

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { CablesPuzzle } from './CablesPuzzle'
-import { A_CYCLE, AD, AD_CYCLES, INDICATORS } from './chapter2Data'
+import { cycleStructure, cyclesOf } from '../enigma/cycles'
+import { A_CYCLE, AD, AD_CYCLES, AD_STRUCTURE, INDICATORS, OTHER_DAYS } from './chapter2Data'
 import { ChainPuzzle } from './ChainPuzzle'
 import { StructurePuzzle } from './StructurePuzzle'
 
@@ -31,14 +32,31 @@ describe('Énigmes du chapitre 2', () => {
     for (const cycle of AD_CYCLES) {
       fireEvent.click(screen.getByRole('button', { name: `${cycle[0]} donne ${AD[cycle.charCodeAt(0) - 65]}` }))
     }
-    fireEvent.click(screen.getByRole('button', { name: '8 · 8 · 5 · 5' }))
+    expect(screen.queryByText(/lettres/)).not.toBeInTheDocument()
+    const field = screen.getByLabelText(/Longueur de chaque cycle/)
+    fireEvent.change(field, { target: { value: '8 8 5 4 1' } })
+    fireEvent.submit(field)
+    expect(onSolved).not.toHaveBeenCalled()
+    fireEvent.change(field, { target: { value: '5 8 5 8' } })
+    fireEvent.submit(field)
     expect(onSolved).toHaveBeenCalled()
   })
 
-  it('les câbles ne changent pas la longueur des cycles', () => {
+  it('un seul relevé a la même structure que le jour étudié', () => {
+    const structure = (cycles: string[]) => cycles.map((cycle) => cycle.length).sort((a, b) => b - a).join('.')
+    const matching = OTHER_DAYS.filter((day) => structure(day.cycles) === [...AD_STRUCTURE].sort((a, b) => b - a).join('.'))
+    expect(matching).toHaveLength(1)
+    expect(matching[0].sameRotors).toBe(true)
+    expect(cycleStructure(AD)).toEqual(AD_STRUCTURE)
+    expect(cyclesOf(AD)).not.toEqual(matching[0].cycles)
+  })
+
+  it('choisir le relevé de la même position résout l’énigme', () => {
     const onSolved = vi.fn()
     render(<CablesPuzzle onSolved={onSolved} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Le nombre et la longueur des cycles' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Relevé 1' }))
+    expect(onSolved).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Relevé 3' }))
     expect(onSolved).toHaveBeenCalled()
   })
 })

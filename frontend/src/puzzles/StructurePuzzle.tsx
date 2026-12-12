@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { ALPHABET, toIndex } from '../enigma/alphabet'
-import { formatStructure } from '../enigma/cycles'
 import { AD, AD_CYCLES, AD_STRUCTURE } from './chapter2Data'
+import { parseStructure } from './chapter3Data'
 import type { PuzzleProps } from './types'
 
 const COLORS = ['#f0b429', '#4fb3d9', '#e86f5a', '#8fd18c', '#c39bd3', '#e8e6e3', '#e0a96d', '#7fc8c0']
 
-const CORRECT = formatStructure(AD_STRUCTURE)
-const OPTIONS = ['13 · 13', '8 · 8 · 5 · 4 · 1', CORRECT, '9 · 8 · 5 · 4']
+const CORRECT = [...AD_STRUCTURE].sort((a, b) => b - a).join('.')
 
 export function StructurePuzzle({ onSolved }: PuzzleProps) {
   const [found, setFound] = useState<string[]>([])
   const [wrong, setWrong] = useState(false)
+  const [answer, setAnswer] = useState('')
   const colorOf = (letter: string) => {
     const index = found.findIndex((cycle) => cycle.includes(letter))
     return index === -1 ? undefined : COLORS[index % COLORS.length]
@@ -47,31 +47,42 @@ export function StructurePuzzle({ onSolved }: PuzzleProps) {
       <ul aria-label="Cycles trouvés" className="space-y-1 text-sm">
         {found.map((cycle, index) => (
           <li key={cycle} style={{ color: COLORS[index % COLORS.length] }} className="tracking-[0.2em]">
-            ({cycle}) · {cycle.length} lettre{cycle.length > 1 ? 's' : ''}
+            ({cycle})
           </li>
         ))}
       </ul>
       {complete && (
-        <fieldset className="space-y-2">
-          <legend className="text-sm text-paper/70">Quelle est la structure des cycles de ce jour ?</legend>
-          <div className="flex flex-wrap gap-2">
-            {OPTIONS.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => (option === CORRECT ? onSolved() : setWrong(true))}
-                className="btn-secondary px-3 py-1"
-              >
-                {option}
-              </button>
-            ))}
-          </div>
+        <form
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (parseStructure(answer) === CORRECT) {
+              onSolved()
+            } else {
+              setWrong(true)
+            }
+          }}
+        >
+          <label className="flex min-w-64 flex-1 flex-col gap-1 text-sm text-paper/70">
+            Longueur de chaque cycle, séparées par des espaces
+            <input
+              value={answer}
+              onChange={(event) => {
+                setAnswer(event.target.value)
+                setWrong(false)
+              }}
+              className="field px-3 py-2 tracking-[0.2em]"
+            />
+          </label>
+          <button type="submit" className="btn-primary px-4 py-2">
+            Valider
+          </button>
           {wrong && (
-            <p role="alert" className="text-sm text-[#e0607a]">
-              Non. Compte la longueur de chaque cycle trouvé, de la plus grande à la plus petite.
+            <p role="alert" className="w-full text-sm text-[#e0607a]">
+              Ce n&apos;est pas la bonne structure. Compte de nouveau les lettres de chaque cycle : le total doit faire 26.
             </p>
           )}
-        </fieldset>
+        </form>
       )}
     </div>
   )

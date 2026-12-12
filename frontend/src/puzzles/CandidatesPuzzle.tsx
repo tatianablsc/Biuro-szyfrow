@@ -1,14 +1,10 @@
 import { useState } from 'react'
-import { DAY_CABLES, DAY3_CANDIDATES, DAY3_INDICATOR, tryCandidate, type Candidate } from './chapter3Data'
+import { AnswerForm } from './AnswerForm'
+import { DAY_CABLES, DAY3_CANDIDATES, DAY3_INDICATOR, DAY3_KEY, tryCandidate, type Candidate } from './chapter3Data'
 import type { PuzzleProps } from './types'
-
-function isDoubled(text: string): boolean {
-  return text.slice(0, 3) === text.slice(3, 6)
-}
 
 export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
   const [tried, setTried] = useState<Record<string, string>>({})
-  const [wrong, setWrong] = useState(false)
   const id = (candidate: Candidate) => candidate.order.join('-') + ':' + candidate.ground
 
   return (
@@ -37,25 +33,11 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
                 Déchiffrer l&apos;indicatif
               </button>
               {result && <span className="font-mono tracking-[0.3em] text-[#f0b429]">{result}</span>}
-              {result && (
-                <button
-                  type="button"
-                  aria-label={`Choisir ${candidate.order.join('-')} ${candidate.ground}`}
-                  onClick={() => (isDoubled(result) ? onSolved() : setWrong(true))}
-                  className="btn-primary ml-auto px-3 py-1 text-sm"
-                >
-                  C&apos;est le réglage du jour
-                </button>
-              )}
             </li>
           )
         })}
       </ul>
-      {wrong && (
-        <p role="alert" className="text-sm text-[#e0607a]">
-          Non : avec le bon réglage, la clé du message apparaît deux fois de suite.
-        </p>
-      )}
+      <AnswerForm expected={DAY3_KEY} label="Clé du message (3 lettres)" onSolved={onSolved} />
     </div>
   )
 }

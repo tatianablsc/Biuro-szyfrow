@@ -1,5 +1,8 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
+import type { DialogueLine } from '../dialogue/DialogueBar'
+import { CHARACTERS } from '../dialogue/characters'
+import { Portrait } from '../dialogue/Portrait'
 import type { StoryPuzzle } from '../puzzles/types'
 import { Stamp } from '../ui/Stamp'
 
@@ -11,11 +14,10 @@ interface PuzzleViewProps {
   onSolved: () => void
   onNext: () => void
   onBack: () => void
+  onHint: (line: DialogueLine) => void
 }
 
-const NOTE_TILTS = [-1.5, 1.2, -0.8, 1.6]
-
-export function PuzzleView({ puzzle, number, solved, hasNext, onSolved, onNext, onBack }: PuzzleViewProps) {
+export function PuzzleView({ puzzle, number, solved, hasNext, onSolved, onNext, onBack, onHint }: PuzzleViewProps) {
   const [hintsShown, setHintsShown] = useState(0)
 
   return (
@@ -32,7 +34,11 @@ export function PuzzleView({ puzzle, number, solved, hasNext, onSolved, onNext, 
         </div>
         <div className="flex gap-2">
           {hintsShown < puzzle.hints.length && (
-            <button type="button" onClick={() => setHintsShown(hintsShown + 1)} className="btn-ghost">
+            <button type="button" onClick={(event) => {
+                event.currentTarget.blur()
+                onHint(puzzle.hints[hintsShown])
+                setHintsShown(hintsShown + 1)
+              }} className="btn-ghost">
               Demander un indice ({hintsShown}/{puzzle.hints.length})
             </button>
           )}
@@ -49,19 +55,32 @@ export function PuzzleView({ puzzle, number, solved, hasNext, onSolved, onNext, 
       </div>
 
       {hintsShown > 0 && (
-        <ul className="flex flex-wrap gap-4">
-          {puzzle.hints.slice(0, hintsShown).map((hint, index) => (
-            <motion.li
-              key={hint}
-              initial={{ opacity: 0, scale: 0.85, rotate: 0 }}
-              animate={{ opacity: 1, scale: 1, rotate: NOTE_TILTS[index % NOTE_TILTS.length] }}
-              className="w-64 rounded-xl border-l-4 border-polish-red bg-[#222226] px-4 py-3 text-ink shadow-[0_10px_22px_rgb(0_0_0_/_0.4)]"
-            >
-              <span className="block text-[0.65rem] tracking-[0.2em] text-ink/50 uppercase">Indice {index + 1}</span>
-              <span className="font-hand block text-xl leading-tight">{hint}</span>
-            </motion.li>
-          ))}
-        </ul>
+        <section aria-label="Carnet d'indices" className="card px-4 py-3">
+          <p className="px-1 pb-2 text-[0.65rem] tracking-[0.3em] text-paper/50 uppercase">Carnet d&apos;indices</p>
+          <ol className="space-y-2">
+            {puzzle.hints.slice(0, hintsShown).map((hint, index) => {
+              const character = CHARACTERS[hint.speaker]
+              return (
+                <motion.li
+                  key={hint.text}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className="flex items-start gap-3 rounded-xl bg-ink/[0.04] px-3 py-2.5"
+                >
+                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-1 ring-polish-red/50">
+                    <Portrait character={character} talking={false} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[0.65rem] tracking-[0.2em] text-paper/50 uppercase">
+                      Indice {index + 1} · {character.name}
+                    </span>
+                    <span className="block text-sm leading-relaxed text-paper/90">{hint.text}</span>
+                  </span>
+                </motion.li>
+              )
+            })}
+          </ol>
+        </section>
       )}
 
       <div className="desk p-4 sm:p-6">{puzzle.render({ onSolved })}</div>
