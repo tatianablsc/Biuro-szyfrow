@@ -23,7 +23,6 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
     const next = solved.includes(puzzle.id) ? solved : [...solved, puzzle.id]
     setSolved(next)
     saveSolved(next)
-    setOpen(null)
     setDialogue(puzzle.success)
   }
 
@@ -46,7 +45,16 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
       </div>
 
       {open !== null ? (
-        <PuzzleView puzzle={puzzles[open]} number={open + 1} onSolved={() => solve(open)} onBack={() => setOpen(null)} />
+        <PuzzleView
+          key={puzzles[open].id}
+          puzzle={puzzles[open]}
+          number={open + 1}
+          solved={solved.includes(puzzles[open].id)}
+          hasNext={open + 1 < puzzles.length}
+          onSolved={() => solve(open)}
+          onNext={() => setOpen(open + 1)}
+          onBack={() => setOpen(null)}
+        />
       ) : (
         <>
           <article aria-label="Document d'archive" className="border border-paper/20 bg-paper p-6 text-ink shadow-xl">

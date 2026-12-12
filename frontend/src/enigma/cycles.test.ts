@@ -38,3 +38,11 @@ describe('Cycles de Rejewski', () => {
     expect(cyclesOf(ad).join('').split('').sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
   })
 })
+
+describe('Catalogue des caractéristiques', () => {
+  it('le calcul rapide donne la même structure que le moteur complet', async () => {
+    const { characteristicAt } = await import('./catalogue')
+    const products = dailyProducts(SETTINGS, [3, 7, 11]).map((product) => cycleStructure(product).join('.'))
+    expect(characteristicAt({ rotors: SETTINGS.rotors, reflector: 'B' }, [3, 7, 11])).toBe(products.join(' / '))
+  })
+})

@@ -14,7 +14,7 @@ Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
 
 ## Le mode histoire
 
-Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Les chapitres 1 et 2 sont en cours de construction, les chapitres 3 à 5 arriveront ensuite.
+Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Les chapitres 1 à 3 sont jouables, les chapitres 4 et 5 arriveront ensuite.
 
 Le chapitre 1 contient trois mini-jeux :
 
@@ -33,6 +33,16 @@ Le chapitre 2 refait le raisonnement de Marian Rejewski sur les clés de message
 | **Les câbles ne changent rien** | Constater que le tableau de connexions change les lettres des cycles, mais jamais leur longueur |
 
 Le calcul des cycles est dans `frontend/src/enigma/cycles.ts`. Ses tests vérifient les deux propriétés utilisées par Rejewski : les cycles vont par paires de même longueur, et leur structure ne dépend pas du tableau de connexions.
+
+Le chapitre 3 reconstruit le catalogue des caractéristiques :
+
+| Énigme | Ce que fait le joueur |
+|---|---|
+| **Le cyclomètre** | Tourner un rotor jusqu'à ce que les lampes montrent la structure de cycles cherchée |
+| **Le catalogue** | Faire calculer la caractéristique des 105 456 positions (6 ordres de rotors × 17 576 positions), puis y chercher celle du jour |
+| **Le bon réglage** | Essayer les quelques réglages trouvés sur l'indicatif d'un message, jusqu'à voir la clé apparaître deux fois |
+
+Le catalogue est calculé dans le navigateur par `frontend/src/enigma/catalogue.ts`, en quelques secondes, là où l'équipe polonaise a mis environ un an. Un test reconstruit le catalogue complet et vérifie qu'il donne exactement les réglages proposés au joueur.
 
 Chaque énigme propose des indices progressifs. Tant que le backend n'est pas en ligne, les énigmes résolues sont gardées dans le navigateur (`localStorage`) et les réponses sont vérifiées côté navigateur.
 

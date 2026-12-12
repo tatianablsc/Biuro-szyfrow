@@ -4,11 +4,14 @@ import type { StoryPuzzle } from '../puzzles/types'
 interface PuzzleViewProps {
   puzzle: StoryPuzzle
   number: number
+  solved: boolean
+  hasNext: boolean
   onSolved: () => void
+  onNext: () => void
   onBack: () => void
 }
 
-export function PuzzleView({ puzzle, number, onSolved, onBack }: PuzzleViewProps) {
+export function PuzzleView({ puzzle, number, solved, hasNext, onSolved, onNext, onBack }: PuzzleViewProps) {
   const [hintsShown, setHintsShown] = useState(0)
 
   return (
@@ -24,6 +27,14 @@ export function PuzzleView({ puzzle, number, onSolved, onBack }: PuzzleViewProps
       </div>
       <p className="leading-relaxed text-paper/80">{puzzle.instructions}</p>
       {puzzle.render({ onSolved })}
+      {solved && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-3 border border-[#8fd18c]/60 bg-[#8fd18c]/10 px-4 py-3">
+          <p className="text-[#8fd18c]">Énigme résolue.</p>
+          <button type="button" onClick={hasNext ? onNext : onBack} className="bg-polish-red px-4 py-2 text-white hover:brightness-110">
+            {hasNext ? 'Énigme suivante' : 'Retour au chapitre'}
+          </button>
+        </div>
+      )}
       <div className="space-y-2 border-t border-paper/10 pt-4">
         {puzzle.hints.slice(0, hintsShown).map((hint, index) => (
           <p key={hint} className="text-sm text-[#f0b429]">
