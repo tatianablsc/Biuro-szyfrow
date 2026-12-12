@@ -31,7 +31,7 @@ describe('App', () => {
     expect(screen.getByRole('application', { name: 'Machine Enigma' })).toBeInTheDocument()
   })
 
-  it('affiche les cinq chapitres, dont les trois derniers bientôt', () => {
+  it('affiche les cinq chapitres, dont les deux derniers bientôt', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'Mode histoire' }))
     expect(screen.getByRole('button', { name: 'Chapitre 1 : La machine' })).toBeEnabled()
