@@ -63,6 +63,12 @@ export function sheetHoles(): boolean[] {
   return holeTable
 }
 
+export interface DeckMessage {
+  ground: string
+  indicator: string
+  sheet: boolean
+}
+
 export interface SheetMessage {
   ground: string
   indicator: string
@@ -129,15 +135,25 @@ export function positionText(index: number): string {
   return positionAt(index).map(toLetter).join('')
 }
 
-export function machineText(index: number, machine: number): string {
-  const shift = offsets()[machine]
+export function offsetText(shift: Positions): string {
+  return shift.map(toLetter).join('')
+}
+
+export function parseOffset(text: string): Positions | null {
+  const clean = text.toUpperCase()
+  if (!/^[A-Z]{3}$/.test(clean)) {
+    return null
+  }
+  return [clean.charCodeAt(0) - 65, clean.charCodeAt(1) - 65, clean.charCodeAt(2) - 65]
+}
+
+export function machineText(index: number, shift: Positions): string {
   return positionAt(index).map((value, slot) => toLetter(mod(value + shift[slot], 26))).join('')
 }
 
-export function createBomba(letter: string) {
+export function createBomba(letter: string, shifts: Positions[] = offsets()) {
   const target = letter.toUpperCase().charCodeAt(0) - 65
   const memo = new Int8Array(BOMBA_SIZE).fill(-1)
-  const shifts = offsets()
   const fixes = (index: number) => {
     if (memo[index] === -1) {
       memo[index] = hasFixedPoint(positionAt(index), target) ? 1 : 0
@@ -159,3 +175,19 @@ export function createBomba(letter: string) {
     return stops
   }
 }
+
+const NO_SHEET: DeckMessage[] = [
+  { ground: 'HAK', indicator: 'EWQVPH', sheet: false },
+  { ground: 'HQB', indicator: 'FZYMED', sheet: false },
+  { ground: 'HWN', indicator: 'ERQBXJ', sheet: false },
+]
+
+export const SHEET_DECK: DeckMessage[] = [
+  ...SHEET_MESSAGES.slice(0, 2).map((message) => ({ ...message, sheet: true })),
+  NO_SHEET[0],
+  ...SHEET_MESSAGES.slice(2, 4).map((message) => ({ ...message, sheet: true })),
+  NO_SHEET[1],
+  ...SHEET_MESSAGES.slice(4, 6).map((message) => ({ ...message, sheet: true })),
+  NO_SHEET[2],
+  ...SHEET_MESSAGES.slice(6).map((message) => ({ ...message, sheet: true })),
+]

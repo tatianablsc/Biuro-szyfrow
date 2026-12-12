@@ -42,3 +42,23 @@ export const A_CYCLE = AD_CYCLES.find((cycle) => cycle.includes('A')) ?? ''
 
 export const NO_CABLE_SETTINGS: MachineSettings = { ...DAY_SETTINGS, plugboard: [] }
 export const [AD_WITHOUT_CABLES] = dailyProducts(NO_CABLE_SETTINGS, DAY_GROUND)
+
+export const OTHER_DAY_SETTINGS: MachineSettings = { ...DAY_SETTINGS, plugboard: ['CS', 'DU', 'FW', 'GN', 'HY', 'IP'] }
+
+export interface OtherDay {
+  label: string
+  cycles: string[]
+  sameRotors: boolean
+}
+
+function otherDay(label: string, ground: Positions, sameRotors: boolean): OtherDay {
+  const cycles = cyclesOf(dailyProducts(OTHER_DAY_SETTINGS, ground)[0])
+  return { label, cycles: [...cycles.slice(1), cycles[0]], sameRotors }
+}
+
+export const OTHER_DAYS: OtherDay[] = [
+  otherDay('Relevé 1', [0, 3, 19], false),
+  otherDay('Relevé 2', [1, 11, 8], false),
+  otherDay('Relevé 3', DAY_GROUND, true),
+  otherDay('Relevé 4', [0, 7, 12], false),
+]

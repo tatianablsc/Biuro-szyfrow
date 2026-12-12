@@ -9,7 +9,7 @@ export interface StoryPuzzle {
   id: string
   title: string
   instructions: string
-  hints: string[]
+  hints: DialogueLine[]
   success: DialogueLine[]
   note?: string
   render: (props: PuzzleProps) => ReactNode

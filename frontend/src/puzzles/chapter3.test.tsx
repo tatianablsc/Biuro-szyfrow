@@ -44,7 +44,9 @@ describe('Énigmes du chapitre 3', () => {
     const onSolved = vi.fn()
     render(<CandidatesPuzzle onSolved={onSolved} />)
     fireEvent.click(screen.getByRole('button', { name: 'Essayer III-I-II DEZ' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Choisir III-I-II DEZ' }))
+    const field = screen.getByLabelText('Clé du message (3 lettres)')
+    fireEvent.change(field, { target: { value: DAY3_KEY } })
+    fireEvent.click(screen.getByRole('button', { name: 'Valider' }))
     expect(onSolved).toHaveBeenCalled()
   })
 

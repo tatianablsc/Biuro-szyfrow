@@ -27,8 +27,8 @@ describe('Énigmes du chapitre 1', () => {
     expect(screen.getByRole('alert')).toBeInTheDocument()
   })
 
-  it('le double pas mène de ADT à BFX en quatre frappes', () => {
-    expect(expectedStepping()).toBe('BFX')
+  it('le double pas mène de ADR à BFY en sept frappes', () => {
+    expect(expectedStepping()).toBe('BFY')
   })
 
   it('valide la bonne position des rotors', () => {
@@ -37,27 +37,45 @@ describe('Énigmes du chapitre 1', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Rotor gauche vers le haut' }))
     fireEvent.click(screen.getByRole('button', { name: 'Rotor milieu vers le haut' }))
     fireEvent.click(screen.getByRole('button', { name: 'Rotor milieu vers le haut' }))
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 7; i++) {
       fireEvent.click(screen.getByRole('button', { name: 'Rotor droite vers le haut' }))
     }
     fireEvent.click(screen.getByRole('button', { name: 'Valider la position' }))
     expect(onSolved).toHaveBeenCalled()
   })
 
-  it('le mot probable n’a qu’une seule place possible, la vraie', () => {
+  it('le mot probable garde quatre places possibles, dont la vraie', () => {
     const possible = Array.from({ length: CRIB_MAX_OFFSET + 1 }, (_, offset) => offset).filter((offset) => conflictsAt(offset).length === 0)
-    expect(possible).toEqual([CRIB_PLAINTEXT.indexOf(CRIB)])
+    expect(possible).toEqual([3, 8, 12, 14])
+    expect(possible).toContain(CRIB_PLAINTEXT.indexOf(CRIB))
   })
 
-  it('refuse une place où une lettre tomberait sur elle-même', () => {
+  it('demande de marquer toutes les places possibles, et seulement elles', () => {
     const onSolved = vi.fn()
     render(<CribPuzzle onSolved={onSolved} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Le mot est ici' }))
-    expect(onSolved).not.toHaveBeenCalled()
-    for (let i = 0; i < 3; i++) {
-      fireEvent.click(screen.getByRole('button', { name: 'Décaler à droite' }))
+    const goTo = (target: number) => {
+      for (let i = 0; i < CRIB_MAX_OFFSET; i++) {
+        fireEvent.click(screen.getByRole('button', { name: 'Décaler à gauche' }))
+      }
+      for (let i = 0; i < target; i++) {
+        fireEvent.click(screen.getByRole('button', { name: 'Décaler à droite' }))
+      }
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Le mot est ici' }))
+    const mark = () => fireEvent.click(screen.getByRole('button', { name: /^(Marquer cette place|Place marquée)/ }))
+    goTo(0)
+    mark()
+    fireEvent.click(screen.getByRole('button', { name: 'Valider les places' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('impossible')
+    mark()
+    goTo(3)
+    mark()
+    fireEvent.click(screen.getByRole('button', { name: 'Valider les places' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Il manque 3')
+    for (const offset of [8, 12, 14]) {
+      goTo(offset)
+      mark()
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Valider les places' }))
     expect(onSolved).toHaveBeenCalled()
   })
 })

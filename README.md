@@ -1,69 +1,68 @@
 # Biuro Szyfrów - En construction
 
-Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en main la machine, puis on refait pas à pas le raisonnement de Marian Rejewski, Jerzy Różycki et Henryk Zygalski, qui ont cassé Enigma dès décembre 1932 au Biuro Szyfrów, le bureau du chiffre polonais.
+Un jeu web pour revivre le cassage d'Enigma par trois mathématiciens polonais, Marian Rejewski, Jerzy Różycki et Henryk Zygalski. Ils ont cassé la machine allemande dès décembre 1932, au Biuro Szyfrów, le bureau du chiffre polonais à Varsovie, puis ont transmis leurs méthodes aux Britanniques et aux Français en juillet 1939.
 
 Projet personnel, Bachelor informatique, ECE.
 
 Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
 
-## Aperçu
+<p align="center">
+  <img src="docs/captures/menu.jpg" width="720" alt="Le menu principal" />
+</p>
+
+## Le principe
+
+Enigma est une machine à chiffrer : on tape une lettre, une autre lettre s'allume. Les rotors tournent à chaque frappe, donc la même lettre tapée deux fois ne donne presque jamais le même résultat. Pour lire un message, il faut connaître le réglage exact de la machine.
+
+Le jeu propose deux modes :
+
+| Mode | Ce qu'on y fait |
+|---|---|
+| **Histoire** | Cinq chapitres qui suivent la chronologie réelle, de 1930 à 1939. Dans chaque chapitre, on refait un des raisonnements des cryptologues polonais à travers des mini-jeux. |
+| **Bac à sable** | Une machine Enigma complète, pour chiffrer et déchiffrer ses propres messages. |
+
+## Le mode histoire
+
+Chaque chapitre s'ouvre sur un écran noir avec son numéro, puis un document d'archive raconte le contexte. Rejewski, Różycki, Zygalski et leurs chefs interviennent dans une barre de dialogue en haut de l'écran, avec un portrait dessiné et un petit bruit de voix. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels.
+
+<p align="center">
+  <img src="docs/captures/chapitres.jpg" width="49%" alt="Le choix des chapitres" />
+  <img src="docs/captures/dialogue.jpg" width="49%" alt="Un dialogue avec Marian Rejewski" />
+</p>
+
+Chaque énigme est un petit jeu différent. En cas de blocage, on peut demander jusqu'à trois indices : un des cryptologues les donne à voix haute, puis ils restent notés dans un carnet.
+
+| Chapitre | Période | Les énigmes |
+|---|---|---|
+| **1. La machine** | 1930 | Régler la machine d'après une feuille de clés, prévoir comment les rotors avancent, placer un mot probable sous un message chiffré |
+| **2. La faille** | 1932 | Repérer que la clé de chaque message est chiffrée deux fois, en tirer des cycles de lettres, et voir que les câbles ne changent pas leur longueur |
+| **3. Le catalogue** | Milieu des années 1930 | Utiliser le cyclomètre, remplir le catalogue des 105 456 réglages possibles, et retrouver celui du jour |
+| **4. Les nouvelles méthodes** | 1938 | Repérer les « femelles », superposer les feuilles perforées de Zygalski, lancer une bomba |
+| **5. La transmission** | Juillet 1939 | La réunion de Pyry, où les Polonais donnent leurs résultats aux Britanniques et aux Français (à venir) |
+
+<p align="center">
+  <img src="docs/captures/cycles.jpg" width="49%" alt="Le mini-jeu des cycles" />
+  <img src="docs/captures/zygalski.jpg" width="49%" alt="Les feuilles de Zygalski" />
+</p>
+
+Les chapitres 1 à 4 sont jouables. La progression est gardée dans le navigateur.
+
+## Le bac à sable
 
 <p align="center">
   <img src="docs/captures/machine.jpg" width="720" alt="La machine Enigma du bac à sable" />
 </p>
 
-## Le mode histoire
-
-Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Le jeu tient dans un écran cadré, sans page qui défile : un bandeau en haut avec le chapitre en cours, la liste des énigmes sur le côté et le mini-jeu au centre. Les documents d'archive sont tapés à la machine, les énigmes résolues reçoivent un tampon en polonais (« Rozszyfrowano »), les indices s'affichent sur des notes adhésives et chaque bouton fait un petit bruit de touche. Les chapitres 1 à 4 sont jouables, le chapitre 5 arrivera ensuite.
-
-Le chapitre 1 contient trois mini-jeux :
-
-| Énigme | Ce que fait le joueur |
-|---|---|
-| **La feuille de clés** | Régler les rotors d'après une feuille de clés et déchiffrer un message sur la machine |
-| **Le double pas** | Prévoir la position des rotors après quelques frappes, en tenant compte des encoches |
-| **Jamais elle-même** | Faire glisser un mot probable sous un message chiffré pour trouver la seule place où aucune lettre ne tombe sur elle-même |
-
-Le chapitre 2 refait le raisonnement de Marian Rejewski sur les clés de message répétées :
-
-| Énigme | Ce que fait le joueur |
-|---|---|
-| **Une lettre en appelle une autre** | Suivre la 1re et la 4e lettre des indicatifs interceptés pour former un cycle |
-| **La structure des cycles** | Faire apparaître tous les cycles du jour et donner leur structure |
-| **Les câbles ne changent rien** | Constater que le tableau de connexions change les lettres des cycles, mais jamais leur longueur |
-
-Le calcul des cycles est dans `frontend/src/enigma/cycles.ts`. Ses tests vérifient les deux propriétés utilisées par Rejewski : les cycles vont par paires de même longueur, et leur structure ne dépend pas du tableau de connexions.
-
-Le chapitre 3 reconstruit le catalogue des caractéristiques :
-
-| Énigme | Ce que fait le joueur |
-|---|---|
-| **Le cyclomètre** | Tourner un rotor jusqu'à ce que les lampes montrent la structure de cycles cherchée |
-| **Le catalogue** | Faire calculer la caractéristique des 105 456 positions (6 ordres de rotors × 17 576 positions), puis y chercher celle du jour |
-| **Le bon réglage** | Essayer les quelques réglages trouvés sur l'indicatif d'un message, jusqu'à voir la clé apparaître deux fois |
-
-Le catalogue est calculé dans le navigateur par `frontend/src/enigma/catalogue.ts`, en quelques secondes, là où l'équipe polonaise a mis environ un an. Un test reconstruit le catalogue complet et vérifie qu'il donne exactement les réglages proposés au joueur.
-
-Chaque énigme propose des indices progressifs. Tant que le backend n'est pas en ligne, les énigmes résolues sont gardées dans le navigateur (`localStorage`) et les réponses sont vérifiées côté navigateur.
-
-Les chapitres sont chargés depuis l'API si la variable `VITE_API_URL` est définie. Sinon, le site utilise une copie intégrée, ce qui permet de jouer sans backend.
-
-## La machine
-
-Le bac à sable est une machine Enigma complète, dessinée en SVG, avec laquelle on chiffre et déchiffre ses propres messages.
-
 | Partie | Ce qu'on peut faire |
 |---|---|
-| **Rotors** | Choisir les trois rotors parmi I à V, les tourner avec les flèches et régler les anneaux. Les rotors avancent à chaque frappe, avec le double pas du rotor du milieu. |
-| **Réflecteur** | Choisir le réflecteur A, B ou C. |
-| **Clavier et lampes** | Taper sur le clavier de l'ordinateur ou cliquer sur les touches. La lampe reste allumée tant que la touche est enfoncée. |
-| **Tableau de connexions** | Brancher jusqu'à 13 câbles en cliquant sur deux prises, ou les écrire (`AM FI NV`). |
-| **Trajet du courant** | Voir la lettre à chaque étape : tableau, trois rotors, réflecteur, puis le retour jusqu'à la lampe. |
-| **Message** | Les touches frappées et les lampes allumées, par groupes de cinq lettres. On peut aussi faire passer un texte entier d'un coup. |
+| **Rotors** | Choisir trois rotors parmi les cinq, les tourner et régler leurs anneaux |
+| **Réflecteur** | Choisir le réflecteur A, B ou C |
+| **Clavier et lampes** | Taper au clavier ou cliquer sur les touches, et voir quelle lampe s'allume |
+| **Tableau de connexions** | Brancher jusqu'à 13 câbles qui échangent des lettres deux à deux |
+| **Trajet du courant** | Suivre la lettre à chaque étape, jusqu'au réflecteur et retour |
+| **Message** | Lire les lettres tapées et obtenues, par groupes de cinq |
 
-Deux réglages sont prêts à charger : une machine de base, et le réglage d'exemple du manuel d'utilisation allemand de 1930, avec son message chiffré à déchiffrer.
-
-Sous la machine, des fiches expliquent le contexte historique. Chaque fiche indique s'il s'agit d'un fait historique ou d'une simplification faite pour le jeu (par exemple, les rotors de l'Enigma I portaient des nombres de 01 à 26 : le jeu affiche des lettres par défaut, avec un bouton pour passer aux nombres).
+Le réglage d'exemple du manuel allemand de 1930 est prêt à charger, avec son message à déchiffrer. Des fiches sous la machine expliquent le contexte et précisent ce qui est un fait historique et ce qui est une simplification.
 
 ## Le moteur Enigma
 
@@ -86,64 +85,16 @@ Pour vérifier qu'ils sont justes, les tests chiffrent des messages dont on conn
 
 D'autres tests vérifient le double pas (ADU, ADV, AEW, BFX), le tour complet des rotors en 16 900 frappes, et qu'une lettre n'est jamais chiffrée en elle-même. Chaque message est aussi déchiffré, pour vérifier qu'on retrouve bien le texte d'origine.
 
-## Comptes et connexion
+## Le backend
 
-L'API permet de créer un compte et de se connecter. Le serveur renvoie alors un jeton JWT, valable 7 jours, à joindre aux requêtes suivantes dans l'en-tête `Authorization: Bearer <jeton>`.
+Une API Java gère les comptes, les énigmes et le score des joueurs. Elle n'est pas encore en ligne : en attendant, le site utilise une copie intégrée des chapitres. Les routes et les règles de score sont détaillées dans [docs/backend.md](docs/backend.md).
 
-| Route | Accès | Ce qu'elle fait |
-|---|---|---|
-| `POST /api/auth/register` | Tout le monde | Crée un compte joueur et renvoie un jeton |
-| `POST /api/auth/login` | Tout le monde | Vérifie le mot de passe et renvoie un jeton |
-| `GET /api/me` | Connecté | Renvoie le profil du compte connecté |
-| `GET /api/admin/users` | Administrateur | Liste les comptes |
-
-Les mots de passe sont enregistrés hachés avec BCrypt, jamais en clair. Il y a deux rôles, joueur et administrateur. Le compte administrateur est créé au démarrage si les variables `ADMIN_USERNAME` et `ADMIN_PASSWORD` sont définies.
-
-## Chapitres et énigmes
-
-Les chapitres et les énigmes sont servis par l'API. On peut les consulter et répondre sans compte.
-
-| Route | Accès | Ce qu'elle fait |
-|---|---|---|
-| `GET /api/chapters` | Tout le monde | Liste les cinq chapitres |
-| `GET /api/chapters/{numéro}` | Tout le monde | Texte historique du chapitre et liste de ses énigmes |
-| `GET /api/puzzles/{id}` | Tout le monde | Consigne et message chiffré d'une énigme |
-| `GET /api/puzzles/{id}/hints/{n}` | Tout le monde | Indice n° n |
-| `POST /api/puzzles/{id}/answer` | Tout le monde | Vérifie une réponse et renvoie seulement juste ou faux |
-| `GET /api/me/progress` | Connecté | Progression par chapitre, score total et énigme où reprendre |
-| `DELETE /api/me/progress` | Connecté | Remet la progression à zéro |
-| `/api/admin/puzzles` et `/api/admin/chapters` | Administrateur | Créer, modifier et supprimer les énigmes, modifier le texte des chapitres |
-
-Le réglage secret d'une énigme (réflecteur, rotors, anneaux, position de départ, câbles) et sa solution ne quittent jamais le serveur. Quand un administrateur crée une énigme, il donne le réglage et le texte clair, et c'est le moteur Java qui calcule le message chiffré. Un test appelle toutes les routes publiques et vérifie qu'aucune réponse ne contient le réglage ou la solution.
-
-Chaque chapitre aura son propre mini-jeu. Une énigme a donc un type (déchiffrement, cycles, catalogue, feuilles de Zygalski, bomba, dialogue...) et un champ `config` en JSON, où l'on range ce dont le mini-jeu a besoin pour s'afficher. Une énigme peut utiliser la machine Enigma ou non. Si elle ne l'utilise pas, l'administrateur donne directement la réponse attendue.
-
-## Progression
-
-Sans compte, on peut jouer, mais rien n'est enregistré. Avec un compte, le serveur retient pour chaque énigme les indices demandés, les mauvaises réponses, la date de résolution et le score.
-
-Une énigme rapporte 100 points. Chaque indice en retire 20 et chaque mauvaise réponse 5, sans descendre sous 10. Une fois l'énigme résolue, le score ne bouge plus. Pour chaque chapitre, `GET /api/me/progress` indique la première énigme pas encore résolue, pour reprendre là où on s'est arrêté.
-
-## Ce qui est prévu
-
-Le jeu suivra la chronologie réelle en cinq chapitres :
-
-| Chapitre | Période | Ce que fait le joueur |
-|---|---|---|
-| 1. La machine | 1930 | Comprendre la machine en l'utilisant |
-| 2. La faille | 1932 | Repérer la clé de message répétée et en déduire les cycles de Rejewski |
-| 3. Le catalogue | Milieu des années 1930 | Comparer les cycles au catalogue du cyclomètre |
-| 4. Les nouvelles méthodes | 1938 | Repérer les femelles, superposer les feuilles de Zygalski, lancer une bomba |
-| 5. La transmission | Juillet 1939 | La réunion de Pyry avec les Britanniques et les Français |
-
-Avec aussi des comptes, la progression sauvegardée, un défi du jour avec classement, et un mode course à deux joueurs en temps réel.
-
-Avancement :
+## Avancement
 
 - [x] Phase 0 : mise en place du dépôt, Docker Compose, Flyway, intégration continue
 - [x] Phase 1 : moteur Enigma, machine interactive, bac à sable, mise en ligne
 - [x] Phase 2 : moteur Java, comptes, API des énigmes, progression
-- [ ] Phase 3 : chapitres 1 et 2
+- [x] Phase 3 : menu, dialogues, chapitres 1 et 2
 - [ ] Phase 4 : chapitres 3 à 5
 - [ ] Phase 5 : défi du jour, mode course, profil
 - [ ] Phase 6 : finitions, tests de bout en bout, version anglaise
@@ -170,7 +121,11 @@ biuro-szyfrow/
 ├── frontend/         Site React
 │   └── src/
 │       ├── enigma/   Moteur Enigma
-│       └── machine/  Machine en SVG et bac à sable
+│       ├── machine/  Machine en SVG et bac à sable
+│       ├── puzzles/  Mini-jeux des chapitres
+│       ├── story/    Chapitres, énigmes et dialogues
+│       └── screens/  Écrans du jeu
+├── docs/             Captures et documentation du backend
 ├── test-vectors/     Messages de référence communs aux deux moteurs
 └── docker-compose.yml
 ```
