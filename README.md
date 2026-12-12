@@ -14,7 +14,7 @@ Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
 
 ## Le mode histoire
 
-Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les chapitres 1 et 2 sont en cours de construction, les chapitres 3 à 5 arriveront ensuite.
+Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les cryptologues polonais apparaissent dans une barre de dialogue en haut de l'écran : un portrait dessiné en SVG, le texte qui s'écrit lettre par lettre, et un petit bruit de voix synthétisé avec la Web Audio API. Les dialogues sont imaginés, mais les personnes et les faits qu'ils racontent sont réels. Les chapitres 1 et 2 sont en cours de construction, les chapitres 3 à 5 arriveront ensuite.
 
 Les chapitres sont chargés depuis l'API si la variable `VITE_API_URL` est définie. Sinon, le site utilise une copie intégrée, ce qui permet de jouer sans backend.
 

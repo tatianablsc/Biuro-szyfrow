@@ -47,8 +47,9 @@ describe('App', () => {
     act(() => {
       vi.advanceTimersByTime(1500)
     })
-    fireEvent.keyDown(window, { key: ' ' })
+    fireEvent.keyDown(window, { key: 'a' })
     expect(screen.getByRole('article', { name: "Document d'archive" })).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Dialogue' })).toHaveTextContent('Gwido Langer')
     vi.useRealTimers()
   })
 })
