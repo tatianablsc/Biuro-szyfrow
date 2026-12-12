@@ -15,7 +15,7 @@ export function CribPuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="overflow-x-auto border border-paper/20 bg-black/30 p-4">
+      <div className="overflow-x-auto panel p-4">
         <div className="grid w-max gap-2 font-mono text-lg" style={{ gridTemplateColumns: `repeat(${visible.length}, 1.75rem)` }}>
           {visible.split('').map((letter, index) => (
             <span key={`c${index}`} className="text-center tracking-normal text-paper/80">
@@ -39,11 +39,11 @@ export function CribPuzzle({ onSolved }: PuzzleProps) {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" aria-label="Décaler à gauche" onClick={() => move(-1)} className="border border-paper/30 px-3 py-1">
+        <button type="button" aria-label="Décaler à gauche" onClick={() => move(-1)} className="btn-secondary px-3 py-1">
           ◂
         </button>
         <span className="text-sm text-paper/70">Décalage : {offset}</span>
-        <button type="button" aria-label="Décaler à droite" onClick={() => move(1)} className="border border-paper/30 px-3 py-1">
+        <button type="button" aria-label="Décaler à droite" onClick={() => move(1)} className="btn-secondary px-3 py-1">
           ▸
         </button>
         <span className="text-sm text-paper/60">
@@ -52,7 +52,7 @@ export function CribPuzzle({ onSolved }: PuzzleProps) {
         <button
           type="button"
           onClick={() => (conflicts.length === 0 ? onSolved() : setWrong(true))}
-          className="ml-auto bg-polish-red px-4 py-2 text-white hover:brightness-110"
+          className="ml-auto btn-primary px-4 py-2"
         >
           Le mot est ici
         </button>

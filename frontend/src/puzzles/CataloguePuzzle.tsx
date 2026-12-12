@@ -33,7 +33,7 @@ export function CataloguePuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 border border-paper/20 bg-black/30 p-4 text-sm lg:grid-cols-3">
+      <div className="grid gap-3 panel p-4 text-sm lg:grid-cols-3">
         {DAY3_CYCLES.map((cycles, index) => (
           <div key={LABELS[index]}>
             <p className="text-xs tracking-[0.2em] text-paper/60 uppercase">{LABELS[index]}</p>
@@ -43,7 +43,7 @@ export function CataloguePuzzle({ onSolved }: PuzzleProps) {
       </div>
 
       {!built && progress === null && (
-        <button type="button" onClick={build} className="bg-polish-red px-4 py-2 text-white hover:brightness-110">
+        <button type="button" onClick={build} className="btn-primary px-4 py-2">
           Faire tourner le cyclomètre sur les 105 456 positions
         </button>
       )}
@@ -72,12 +72,12 @@ export function CataloguePuzzle({ onSolved }: PuzzleProps) {
                 <input
                   value={entries[index]}
                   onChange={(event) => setEntries(entries.map((value, i) => (i === index ? event.target.value : value)))}
-                  className="border border-paper/30 bg-black/40 px-3 py-2 text-paper outline-none focus:border-polish-red"
+                  className="field px-3 py-2 "
                 />
               </label>
             ))}
           </div>
-          <button type="submit" className="bg-polish-red px-4 py-2 text-white hover:brightness-110">
+          <button type="submit" className="btn-primary px-4 py-2">
             Chercher dans le catalogue
           </button>
         </form>

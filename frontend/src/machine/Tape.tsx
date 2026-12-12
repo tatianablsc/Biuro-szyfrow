@@ -37,14 +37,14 @@ export function Tape({ input, output, startPositions, dispatch }: TapeProps) {
             setCopied(true)
             setTimeout(() => setCopied(false), 1500)
           }}
-          className="rounded border border-paper/25 px-3 py-1.5 hover:border-paper/60 disabled:opacity-40"
+          className="btn-secondary px-3 py-1.5 disabled:opacity-40"
         >
           {copied ? 'Copié' : 'Copier les lampes'}
         </button>
         <button
           type="button"
           onClick={() => dispatch({ type: 'restart' })}
-          className="rounded border border-paper/25 px-3 py-1.5 hover:border-paper/60"
+          className="btn-secondary px-3 py-1.5"
         >
           Revenir au départ
         </button>
@@ -67,9 +67,9 @@ export function Tape({ input, output, startPositions, dispatch }: TapeProps) {
           onChange={(event) => setDraft(event.target.value)}
           rows={3}
           placeholder="Colle un texte ou un message chiffré"
-          className="w-full rounded border border-paper/25 bg-ink p-2 text-sm"
+          className="w-full field p-2 text-sm"
         />
-        <button type="submit" disabled={!draft.trim()} className="rounded bg-polish-red px-3 py-1.5 text-sm text-white hover:brightness-110 disabled:opacity-40">
+        <button type="submit" disabled={!draft.trim()} className="btn-primary px-4 py-1.5 text-sm  disabled:opacity-40">
           Taper ce texte sur la machine
         </button>
       </form>
@@ -83,7 +83,7 @@ function TapeLine({ label, text, testId, highlight = false }: { label: string; t
       <p className="mb-1 text-xs tracking-widest text-paper/55 uppercase">{label}</p>
       <p
         data-testid={testId}
-        className={`min-h-12 rounded border border-paper/15 bg-black/30 px-3 py-2 text-lg tracking-[0.25em] break-words ${highlight ? 'text-[#ffd66b]' : 'text-paper'}`}
+        className={`min-h-12 rounded-xl border border-paper/15 bg-black/40 px-3 py-2 text-lg tracking-[0.25em] break-words ${highlight ? 'text-[#f0b429]' : 'text-paper'}`}
       >
         {groupByFive(text) || <span className="text-paper/30">—</span>}
       </p>

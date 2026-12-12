@@ -55,7 +55,7 @@ export function HistoryNotes() {
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
         {NOTES.map((note) => (
-          <li key={note.title} className="rounded-lg border border-paper/15 bg-black/20 p-4">
+          <li key={note.title} className="panel p-4">
             <p className="mb-2 flex items-center gap-2 text-sm">
               <span
                 className={`rounded px-2 py-0.5 text-[11px] tracking-wider uppercase ${

@@ -17,13 +17,13 @@ export function CablesPuzzle({ onSolved }: PuzzleProps) {
           type="button"
           aria-pressed={cables}
           onClick={() => setCables(!cables)}
-          className="border border-paper/30 px-3 py-1 aria-pressed:border-polish-red"
+          className="btn-secondary px-3 py-1"
         >
           {cables ? `Câbles branchés : ${DAY_SETTINGS.plugboard.join(' ')}` : 'Aucun câble'}
         </button>
         <span className="text-sm text-paper/60">Clique pour brancher ou débrancher le tableau de connexions.</span>
       </div>
-      <ul aria-label="Cycles du jour" className="space-y-1 border border-paper/20 bg-black/30 p-4 font-mono">
+      <ul aria-label="Cycles du jour" className="space-y-1 panel p-4 font-mono">
         {cycles.map((cycle) => (
           <li key={cycle} className="tracking-[0.2em]">
             ({cycle}) <span className="text-paper/50">· {cycle.length}</span>
@@ -38,7 +38,7 @@ export function CablesPuzzle({ onSolved }: PuzzleProps) {
               key={answer}
               type="button"
               onClick={() => (answer === ANSWERS[1] ? onSolved() : setWrong(true))}
-              className="border border-paper/30 px-3 py-1 hover:border-polish-red"
+              className="btn-secondary px-3 py-1"
             >
               {answer}
             </button>

@@ -15,10 +15,10 @@ export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-6 border border-paper/20 bg-black/30 p-5 sm:grid-cols-[auto_1fr]">
+      <div className="grid gap-6 panel p-5 sm:grid-cols-[auto_1fr]">
         <div className="flex items-center gap-4">
           {['A', 'A'].map((letter, index) => (
-            <span key={index} className="font-display flex h-16 w-14 items-center justify-center border-2 border-paper/20 bg-paper/60 text-3xl text-ink">
+            <span key={index} className="font-display flex h-16 w-14 items-center justify-center rounded-xl border-2 border-paper/20 bg-cream/70 text-3xl text-[#141417]">
               {letter}
             </span>
           ))}
@@ -26,7 +26,7 @@ export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
             <button type="button" aria-label="Tourner le rotor de droite vers le haut" onClick={() => turn(1)} className="px-3">
               ▲
             </button>
-            <span className="font-display flex h-16 w-14 items-center justify-center border-2 border-polish-red bg-paper text-3xl text-ink">
+            <span className="font-display flex h-16 w-14 items-center justify-center rounded-xl border-2 border-polish-red bg-cream text-3xl text-[#141417]">
               {toLetter(right)}
             </span>
             <button type="button" aria-label="Tourner le rotor de droite vers le bas" onClick={() => turn(-1)} className="px-3">
@@ -52,7 +52,7 @@ export function CyclometerPuzzle({ onSolved }: PuzzleProps) {
       <button
         type="button"
         onClick={() => (toLetter(right) === CYCLOMETER_ANSWER ? onSolved() : setWrong(true))}
-        className="bg-polish-red px-4 py-2 text-white hover:brightness-110"
+        className="btn-primary px-4 py-2"
       >
         C&apos;est cette position
       </button>

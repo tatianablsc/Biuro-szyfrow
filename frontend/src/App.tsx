@@ -6,6 +6,8 @@ import { ChapterTitleCard } from './screens/ChapterTitleCard'
 import { MainMenu, type MenuItem } from './screens/MainMenu'
 import type { ChapterInfo } from './story/chapters'
 import { useChapters } from './story/useChapters'
+import { Atmosphere } from './ui/Atmosphere'
+import { GameFrame } from './ui/GameFrame'
 
 type Screen =
   | { name: 'menu' }
@@ -22,6 +24,15 @@ const MENU: MenuItem[] = [
 const PIONEERS = ['Marian Rejewski', 'Jerzy Różycki', 'Henryk Zygalski']
 
 function App() {
+  return (
+    <>
+      <Atmosphere />
+      <Screens />
+    </>
+  )
+}
+
+function Screens() {
   const [screen, setScreen] = useState<Screen>({ name: 'menu' })
   const chapters = useChapters()
 
@@ -29,22 +40,30 @@ function App() {
 
   if (screen.name === 'menu') {
     return (
-      <div className="min-h-screen font-mono text-paper">
-        <MainMenu items={MENU} onSelect={onMenu} />
-        <Footer />
-      </div>
+      <GameFrame>
+        <div className="flex flex-1 flex-col font-mono text-paper">
+          <MainMenu items={MENU} onSelect={onMenu} />
+          <Footer />
+        </div>
+      </GameFrame>
     )
   }
 
   if (screen.name === 'chapters') {
     return (
-      <div className="min-h-screen font-mono text-paper">
-        <ChapterSelect
-          chapters={chapters}
-          onOpen={(chapter) => setScreen({ name: 'title', chapter })}
-          onBack={() => setScreen({ name: 'menu' })}
-        />
-      </div>
+      <GameFrame
+        eyebrow="Archiwum · Teczki"
+        title="Mode histoire"
+        actions={
+          <button type="button" onClick={() => setScreen({ name: 'menu' })} className="btn-ghost">
+            Retour au menu
+          </button>
+        }
+      >
+        <div className="font-mono text-paper">
+          <ChapterSelect chapters={chapters} onOpen={(chapter) => setScreen({ name: 'title', chapter })} />
+        </div>
+      </GameFrame>
     )
   }
 
@@ -59,48 +78,42 @@ function App() {
 
   if (screen.name === 'chapter') {
     return (
-      <div className="min-h-screen font-mono text-paper">
+      <div className="font-mono text-paper">
         <ChapterScreen chapter={screen.chapter} onBack={() => setScreen({ name: 'chapters' })} />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen font-mono text-paper">
-      <header className="border-b border-paper/10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-6 py-6">
-          <div>
-            <p className="text-xs tracking-[0.4em] text-polish-red uppercase">Bac à sable</p>
-            <h2 className="font-display mt-2 text-4xl tracking-widest">La machine Enigma</h2>
-          </div>
-          <button type="button" onClick={() => setScreen({ name: 'menu' })} className="text-sm text-paper/60 underline-offset-4 hover:underline">
-            Retour au menu
-          </button>
-        </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-6 py-8">
+    <GameFrame
+      eyebrow="Bac à sable"
+      title="La machine Enigma"
+      actions={
+        <button type="button" onClick={() => setScreen({ name: 'menu' })} className="btn-ghost">
+          Retour au menu
+        </button>
+      }
+    >
+      <main className="mx-auto max-w-7xl px-6 py-8 font-mono text-paper">
         <Sandbox />
       </main>
-      <Footer />
-    </div>
+    </GameFrame>
   )
 }
 
 function Footer() {
   return (
-    <footer className="border-t border-paper/10">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-sm text-paper/60">
-        <ul aria-label="Mathématiciens du Biuro Szyfrów" className="flex flex-wrap gap-3">
-          {PIONEERS.map((name) => (
-            <li key={name} className="rounded border border-paper/20 px-3 py-1">
-              {name}
-            </li>
-          ))}
-        </ul>
-        <a href="https://github.com/tatianablsc/Biuro-szyfrow" className="underline-offset-4 hover:underline">
-          Code source sur GitHub
-        </a>
-      </div>
+    <footer className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-ink/[0.07] px-6 py-4 text-xs text-paper/55 sm:px-10">
+      <ul aria-label="Mathématiciens du Biuro Szyfrów" className="flex flex-wrap gap-2">
+        {PIONEERS.map((name) => (
+          <li key={name} className="rounded-full border border-ink/10 bg-ink/[0.04] px-3 py-1">
+            {name}
+          </li>
+        ))}
+      </ul>
+      <a href="https://github.com/tatianablsc/Biuro-szyfrow" className="rounded-full px-3 py-1 hover:bg-ink/5 hover:text-paper">
+        Code source sur GitHub
+      </a>
     </footer>
   )
 }
