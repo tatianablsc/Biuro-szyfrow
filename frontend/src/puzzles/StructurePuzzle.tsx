@@ -4,7 +4,7 @@ import { formatStructure } from '../enigma/cycles'
 import { AD, AD_CYCLES, AD_STRUCTURE } from './chapter2Data'
 import type { PuzzleProps } from './types'
 
-const COLORS = ['#f0b429', '#4fb3d9', '#e86f5a', '#8fd18c', '#c39bd3', '#f4ecd8', '#e0a96d', '#7fc8c0']
+const COLORS = ['#f0b429', '#4fb3d9', '#e86f5a', '#8fd18c', '#c39bd3', '#e8e6e3', '#e0a96d', '#7fc8c0']
 
 const CORRECT = formatStructure(AD_STRUCTURE)
 const OPTIONS = ['13 · 13', '8 · 8 · 5 · 4 · 1', CORRECT, '9 · 8 · 5 · 4']
@@ -38,7 +38,7 @@ export function StructurePuzzle({ onSolved }: PuzzleProps) {
             aria-label={`${letter} donne ${AD[toIndex(letter)]}`}
             onClick={() => trace(letter)}
             style={{ borderColor: colorOf(letter), color: colorOf(letter) }}
-            className="border border-paper/20 px-1 py-2 text-center font-mono"
+            className="rounded-lg border border-paper/20 px-1 py-2 text-center font-mono"
           >
             {letter}→{AD[toIndex(letter)]}
           </button>
@@ -60,7 +60,7 @@ export function StructurePuzzle({ onSolved }: PuzzleProps) {
                 key={option}
                 type="button"
                 onClick={() => (option === CORRECT ? onSolved() : setWrong(true))}
-                className="border border-paper/30 px-3 py-1 hover:border-polish-red"
+                className="btn-secondary px-3 py-1"
               >
                 {option}
               </button>

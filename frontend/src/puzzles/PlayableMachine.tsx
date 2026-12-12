@@ -57,7 +57,7 @@ export function PlayableMachine({ settings, positions }: PlayableMachineProps) {
           onSocket={() => {}}
         />
       </div>
-      <div className="grid gap-1 border border-paper/15 bg-black/30 p-3 text-sm">
+      <div className="grid gap-1 panel p-4 text-sm">
         <p className="text-paper/60">
           Touches : <span className="tracking-[0.2em] text-paper">{groupByFive(state.input)}</span>
         </p>

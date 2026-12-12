@@ -13,7 +13,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="border border-paper/20 bg-black/30 p-4 text-sm text-paper/75">
+      <div className="panel p-4 text-sm text-paper/75">
         <p>
           Indicatif d&apos;un message du jour : <strong className="tracking-[0.3em] text-paper">{DAY3_INDICATOR}</strong>
         </p>
@@ -24,7 +24,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
           const key = id(candidate)
           const result = tried[key]
           return (
-            <li key={key} className="flex flex-wrap items-center gap-3 border border-paper/20 px-4 py-2">
+            <li key={key} className="flex flex-wrap items-center gap-3 btn-secondary px-4 py-2">
               <span className="font-mono">
                 Rotors {candidate.order.join('-')} · position {candidate.ground}
               </span>
@@ -32,7 +32,7 @@ export function CandidatesPuzzle({ onSolved }: PuzzleProps) {
                 type="button"
                 aria-label={`Essayer ${candidate.order.join('-')} ${candidate.ground}`}
                 onClick={() => setTried({ ...tried, [key]: tryCandidate(candidate) })}
-                className="border border-paper/30 px-3 py-1 text-sm"
+                className="btn-secondary px-3 py-1 text-sm"
               >
                 Déchiffrer l&apos;indicatif
               </button>

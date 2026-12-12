@@ -18,7 +18,7 @@ export function SteppingPuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 border border-paper/20 bg-black/30 p-4 text-sm text-paper/75 sm:grid-cols-3">
+      <div className="grid gap-3 panel p-4 text-sm text-paper/75 sm:grid-cols-3">
         <p>
           Rotors : <strong className="text-paper">I · II · III</strong>
         </p>
@@ -35,7 +35,7 @@ export function SteppingPuzzle({ onSolved }: PuzzleProps) {
             <button type="button" aria-label={`Rotor ${name} vers le haut`} onClick={() => turn(slot, 1)} className="px-3">
               ▲
             </button>
-            <span className="font-display flex h-16 w-14 items-center justify-center border-2 border-paper/40 bg-paper text-3xl text-ink">
+            <span className="font-display flex h-16 w-14 items-center justify-center rounded-xl border-2 border-paper/40 bg-cream text-3xl text-[#141417]">
               {letters[slot]}
             </span>
             <button type="button" aria-label={`Rotor ${name} vers le bas`} onClick={() => turn(slot, -1)} className="px-3">
@@ -49,7 +49,7 @@ export function SteppingPuzzle({ onSolved }: PuzzleProps) {
         <button
           type="button"
           onClick={() => (letters === expectedStepping() ? onSolved() : setWrong(true))}
-          className="bg-polish-red px-4 py-2 text-white hover:brightness-110"
+          className="btn-primary px-4 py-2"
         >
           Valider la position
         </button>

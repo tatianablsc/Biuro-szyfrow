@@ -81,7 +81,7 @@ export function Sandbox() {
                 setSelectedSocket(null)
                 setChallenge(preset.ciphertext ? preset : null)
               }}
-              className="rounded-full border border-paper/25 px-3 py-1 hover:border-paper/60"
+              className="btn-secondary px-3 py-1"
             >
               {preset.name}
             </button>
@@ -91,7 +91,7 @@ export function Sandbox() {
             type="button"
             aria-pressed={labelMode === 'numbers'}
             onClick={() => setLabelMode(labelMode === 'letters' ? 'numbers' : 'letters')}
-            className="rounded-full border border-paper/25 px-3 py-1 hover:border-paper/60 aria-pressed:border-polish-red"
+            className="btn-secondary px-3 py-1"
           >
             {labelMode === 'letters' ? 'Rotors : A–Z' : 'Rotors : 01–26'}
           </button>
@@ -99,7 +99,7 @@ export function Sandbox() {
             type="button"
             aria-pressed={sound}
             onClick={() => setSound(!sound)}
-            className="rounded-full border border-paper/25 px-3 py-1 hover:border-paper/60"
+            className="btn-secondary px-3 py-1"
           >
             {sound ? 'Son : oui' : 'Son : non'}
           </button>
@@ -119,7 +119,7 @@ export function Sandbox() {
                 dispatch({ type: 'typeText', text: challenge.ciphertext ?? '' })
                 setChallenge(null)
               }}
-              className="rounded bg-polish-red px-3 py-1.5 text-white hover:brightness-110"
+              className="btn-primary px-4 py-1.5 "
             >
               Faire passer le message dans la machine
             </button>
@@ -145,7 +145,7 @@ export function Sandbox() {
           {state.trace ? `Touche ${state.trace.key}, lampe ${state.trace.lamp}, rotors en ${positionsToLetters(state.positions)}` : ''}
         </p>
 
-        <section aria-labelledby="signal-title" className="space-y-3 rounded-xl border border-paper/10 bg-black/25 p-4">
+        <section aria-labelledby="signal-title" className="space-y-3 panel p-4">
           <h2 id="signal-title" className="font-display text-xl tracking-wide">
             Le trajet du courant
           </h2>
@@ -161,7 +161,7 @@ export function Sandbox() {
         </section>
       </div>
 
-      <aside className="space-y-8 rounded-xl border border-paper/10 bg-black/20 p-5 xl:self-start">
+      <aside className="space-y-8 panel p-5 xl:self-start">
         <Tape input={state.input} output={state.output} startPositions={state.startPositions} dispatch={dispatch} />
         <SettingsPanel settings={state.settings} labelMode={labelMode} dispatch={dispatch} />
       </aside>

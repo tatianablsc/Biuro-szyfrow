@@ -1,6 +1,7 @@
 import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/ibm-plex-mono/700.css'
 import '@fontsource/special-elite/400.css'
+import '@fontsource/caveat/600.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

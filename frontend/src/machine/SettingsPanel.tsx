@@ -29,7 +29,7 @@ export function SettingsPanel({ settings, labelMode, dispatch }: SettingsPanelPr
               aria-pressed={settings.reflector === name}
               title={`Réflecteur ${name} : ${REFLECTORS[name].inService}`}
               onClick={() => dispatch({ type: 'setReflector', reflector: name as ReflectorName })}
-              className="w-12 rounded border border-paper/25 py-1.5 text-lg transition hover:border-paper/60 aria-pressed:border-polish-red aria-pressed:bg-polish-red/20"
+              className="btn-secondary w-12 py-1.5 text-lg"
             >
               {name}
             </button>
@@ -45,7 +45,7 @@ export function SettingsPanel({ settings, labelMode, dispatch }: SettingsPanelPr
               <select
                 value={rotor}
                 onChange={(event) => dispatch({ type: 'setRotor', index, rotor: event.target.value as RotorName })}
-                className="rounded border border-paper/25 bg-ink px-2 py-1.5 text-base text-paper"
+                className="field px-2 py-1.5 text-base text-paper"
               >
                 {ROTOR_NAMES.map((name) => (
                   <option key={name} value={name}>
@@ -66,7 +66,7 @@ export function SettingsPanel({ settings, labelMode, dispatch }: SettingsPanelPr
               <select
                 value={ring}
                 onChange={(event) => dispatch({ type: 'setRing', index, ring: Number(event.target.value) })}
-                className="rounded border border-paper/25 bg-ink px-2 py-1.5 text-base text-paper"
+                className="field px-2 py-1.5 text-base text-paper"
               >
                 {[...ALPHABET].map((_, value) => (
                   <option key={value} value={value}>
@@ -120,9 +120,9 @@ function PlugboardInput({ pairs, dispatch }: { pairs: readonly string[]; dispatc
           aria-invalid={error !== null}
           placeholder="AM FI NV"
           spellCheck={false}
-          className="min-w-0 flex-1 rounded border border-paper/25 bg-ink px-2 py-1.5 tracking-widest uppercase aria-invalid:border-polish-red"
+          className="min-w-0 flex-1 field px-2 py-1.5 tracking-widest uppercase aria-invalid:border-polish-red"
         />
-        <button type="submit" className="rounded border border-paper/25 px-3 hover:border-paper/60">
+        <button type="submit" className="btn-secondary px-3">
           OK
         </button>
       </div>

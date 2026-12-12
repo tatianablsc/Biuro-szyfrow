@@ -8,7 +8,7 @@ export function KeySheetPuzzle({ onSolved }: PuzzleProps) {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="border border-paper/20 bg-paper p-4 text-ink">
+        <div className="paper p-4">
           <p className="text-xs tracking-[0.3em] text-ink/60 uppercase">Feuille de clés</p>
           <dl className="font-display mt-2 grid grid-cols-2 gap-1 text-sm">
             <dt>Rotors</dt>
@@ -21,7 +21,7 @@ export function KeySheetPuzzle({ onSolved }: PuzzleProps) {
             <dd className="tracking-[0.3em]">{KEY_SHEET_START}</dd>
           </dl>
         </div>
-        <div className="border border-paper/20 bg-black/30 p-4">
+        <div className="panel p-4">
           <p className="text-xs tracking-[0.3em] text-paper/60 uppercase">Message intercepté</p>
           <p className="mt-2 tracking-[0.25em]">{groupByFive(KEY_SHEET_CIPHERTEXT)}</p>
         </div>

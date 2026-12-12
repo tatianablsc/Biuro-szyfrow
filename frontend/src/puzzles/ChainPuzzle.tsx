@@ -26,7 +26,7 @@ export function ChainPuzzle({ onSolved }: PuzzleProps) {
 
   return (
     <div className="space-y-5">
-      <div className="border border-paper/20 bg-black/30 p-4">
+      <div className="panel p-4">
         <p className="text-sm text-paper/70">
           Chaîne : <span className="font-display text-2xl tracking-[0.3em] text-[#f0b429]">{chain.split('').join(' → ')}</span>
         </p>
@@ -40,7 +40,7 @@ export function ChainPuzzle({ onSolved }: PuzzleProps) {
             <button
               type="button"
               onClick={() => pick(indicator)}
-              className={`w-full border px-2 py-1 font-mono tracking-[0.2em] ${
+              className={`w-full rounded-lg border px-2 py-1.5 font-mono tracking-[0.2em] ${
                 wrong === indicator ? 'border-polish-red text-polish-red' : 'border-paper/20 text-paper/80 hover:border-paper/60'
               }`}
             >

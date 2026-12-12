@@ -32,10 +32,10 @@ export function AnswerForm({ expected, label, onSolved }: AnswerFormProps) {
             setValue(event.target.value)
             setWrong(false)
           }}
-          className="border border-paper/30 bg-black/40 px-3 py-2 tracking-[0.2em] text-paper uppercase outline-none focus:border-polish-red"
+          className="field px-3 py-2 tracking-[0.2em] uppercase "
         />
       </label>
-      <button type="submit" className="bg-polish-red px-4 py-2 text-white hover:brightness-110">
+      <button type="submit" className="btn-primary px-4 py-2">
         Valider
       </button>
       {wrong && (
