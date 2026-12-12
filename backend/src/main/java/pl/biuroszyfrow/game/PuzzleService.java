@@ -14,11 +14,16 @@ import pl.biuroszyfrow.game.GameDtos.PuzzleRequest;
 import pl.biuroszyfrow.game.GameDtos.PuzzleSummary;
 import pl.biuroszyfrow.game.GameDtos.PuzzleView;
 
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
 import java.util.List;
 import java.util.Locale;
 
 @Service
 public class PuzzleService {
+
+    private static final JsonMapper JSON = JsonMapper.builder().build();
 
     private final ChapterRepository chapters;
     private final PuzzleRepository puzzles;
@@ -49,8 +54,9 @@ public class PuzzleService {
     public PuzzleView puzzle(long id) {
         Puzzle puzzle = findPuzzle(id);
         return new PuzzleView(puzzle.getId(), chapterNumber(puzzle), puzzle.getPosition(), puzzle.getType(),
-                puzzle.getTitle(), puzzle.getInstructions(), Alphabet.groupByFive(puzzle.getCiphertext()),
-                puzzle.getDifficulty(), puzzle.getHints().size());
+                puzzle.getTitle(), puzzle.getInstructions(),
+                puzzle.getCiphertext() == null ? null : Alphabet.groupByFive(puzzle.getCiphertext()),
+                readConfig(puzzle), puzzle.getDifficulty(), puzzle.getHints().size());
     }
 
     @Transactional(readOnly = true)
@@ -65,8 +71,16 @@ public class PuzzleService {
 
     @Transactional(readOnly = true)
     public boolean check(long id, String answer) {
-        Puzzle puzzle = findPuzzle(id);
-        return Alphabet.normalize(answer).equals(Alphabet.normalize(puzzle.getSolution()));
+        return isCorrect(findPuzzle(id), answer);
+    }
+
+    static boolean isCorrect(Puzzle puzzle, String answer) {
+        return normalizeAnswer(answer).equals(normalizeAnswer(puzzle.getSolution()));
+    }
+
+    private static String normalizeAnswer(String value) {
+        String letters = Alphabet.normalize(value);
+        return letters.isEmpty() ? value.trim().toUpperCase(Locale.ROOT) : letters;
     }
 
     @Transactional
@@ -104,28 +118,44 @@ public class PuzzleService {
     }
 
     private void apply(Puzzle puzzle, PuzzleRequest request) {
-        String plugboard = request.plugboard() == null ? "" : request.plugboard();
-        EnigmaSettings settings = EnigmaSettings.of(request.reflector(), request.rotors(), request.rings(), plugboard);
-        String start = request.start().toUpperCase(Locale.ROOT);
-        String plaintext = Alphabet.normalize(request.plaintext());
-        if (plaintext.isEmpty()) {
-            throw new IllegalArgumentException("Le texte clair doit contenir au moins une lettre.");
-        }
-        String solution = request.solution() == null || request.solution().isBlank()
-                ? plaintext
-                : request.solution().trim();
         puzzle.setChapter(request.chapterNumber() == null ? null : findChapter(request.chapterNumber()));
         puzzle.setPosition(request.position());
         puzzle.setType(request.type());
         puzzle.setTitle(request.title().trim());
         puzzle.setInstructions(request.instructions().trim());
         puzzle.setDifficulty(request.difficulty());
+        puzzle.setConfig(request.config() == null || request.config().isNull() ? "{}" : JSON.writeValueAsString(request.config()));
+        puzzle.setHints(request.hints() == null ? List.of() : request.hints().stream().map(String::trim)
+                .filter(hint -> !hint.isEmpty()).toList());
+
+        if (request.reflector() == null || request.reflector().isBlank()) {
+            if (request.solution() == null || request.solution().isBlank()) {
+                throw new IllegalArgumentException("Une énigme sans machine doit avoir une solution.");
+            }
+            puzzle.setSecretSettings(null, null, null, null, null);
+            puzzle.setTexts(null, null);
+            puzzle.setSolution(request.solution().trim());
+            return;
+        }
+
+        if (request.rotors() == null || request.rings() == null || request.start() == null) {
+            throw new IllegalArgumentException("Une énigme avec machine doit préciser les rotors, les anneaux et la position de départ.");
+        }
+        String plugboard = request.plugboard() == null ? "" : request.plugboard();
+        EnigmaSettings settings = EnigmaSettings.of(request.reflector(), request.rotors(), request.rings(), plugboard);
+        String start = request.start().toUpperCase(Locale.ROOT);
+        String plaintext = request.plaintext() == null ? "" : Alphabet.normalize(request.plaintext());
+        if (plaintext.isEmpty()) {
+            throw new IllegalArgumentException("Le texte clair doit contenir au moins une lettre.");
+        }
         puzzle.setSecretSettings(settings.reflector().name(), rotorNames(settings), settings.rings(), start,
                 settings.plugboard().toString());
         puzzle.setTexts(plaintext, EnigmaMachine.encipher(settings, start, plaintext));
-        puzzle.setSolution(solution);
-        puzzle.setHints(request.hints() == null ? List.of() : request.hints().stream().map(String::trim)
-                .filter(hint -> !hint.isEmpty()).toList());
+        puzzle.setSolution(request.solution() == null || request.solution().isBlank() ? plaintext : request.solution().trim());
+    }
+
+    private static JsonNode readConfig(Puzzle puzzle) {
+        return JSON.readTree(puzzle.getConfig());
     }
 
     private static String rotorNames(EnigmaSettings settings) {
@@ -136,7 +166,8 @@ public class PuzzleService {
         return new AdminPuzzleView(puzzle.getId(), chapterNumber(puzzle), puzzle.getPosition(), puzzle.getType(),
                 puzzle.getTitle(), puzzle.getInstructions(), puzzle.getDifficulty(), puzzle.getSecretReflector(),
                 puzzle.getSecretRotors(), puzzle.getSecretRings(), puzzle.getSecretStart(), puzzle.getSecretPlugboard(),
-                puzzle.getPlaintext(), puzzle.getCiphertext(), puzzle.getSolution(), List.copyOf(puzzle.getHints()));
+                puzzle.getPlaintext(), puzzle.getCiphertext(), puzzle.getSolution(), readConfig(puzzle),
+                List.copyOf(puzzle.getHints()));
     }
 
     private static Integer chapterNumber(Puzzle puzzle) {
