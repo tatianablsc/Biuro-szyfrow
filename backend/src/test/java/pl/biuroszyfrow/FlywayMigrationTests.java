@@ -29,6 +29,15 @@ class FlywayMigrationTests {
     }
 
     @Test
+    void appUserTableHasExpectedColumns() {
+        List<String> columns = jdbcTemplate.queryForList(
+                "SELECT column_name FROM information_schema.columns WHERE table_name = 'app_user' ORDER BY ordinal_position",
+                String.class);
+
+        assertThat(columns).containsExactly("id", "username", "password_hash", "role", "created_at");
+    }
+
+    @Test
     void chapterNumberMustBeBetweenOneAndFive() {
         assertThatThrownBy(() -> jdbcTemplate.update(
                 "INSERT INTO chapter (number, title, period, history_md) VALUES (6, 'Hors limites', '1939', '')"))

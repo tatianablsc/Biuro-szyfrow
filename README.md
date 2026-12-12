@@ -50,6 +50,19 @@ Pour vérifier qu'ils sont justes, les tests chiffrent des messages dont on conn
 
 D'autres tests vérifient le double pas (ADU, ADV, AEW, BFX), le tour complet des rotors en 16 900 frappes, et qu'une lettre n'est jamais chiffrée en elle-même. Chaque message est aussi déchiffré, pour vérifier qu'on retrouve bien le texte d'origine.
 
+## Comptes et connexion
+
+L'API permet de créer un compte et de se connecter. Le serveur renvoie alors un jeton JWT, valable 7 jours, à joindre aux requêtes suivantes dans l'en-tête `Authorization: Bearer <jeton>`.
+
+| Route | Accès | Ce qu'elle fait |
+|---|---|---|
+| `POST /api/auth/register` | Tout le monde | Crée un compte joueur et renvoie un jeton |
+| `POST /api/auth/login` | Tout le monde | Vérifie le mot de passe et renvoie un jeton |
+| `GET /api/me` | Connecté | Renvoie le profil du compte connecté |
+| `GET /api/admin/users` | Administrateur | Liste les comptes |
+
+Les mots de passe sont enregistrés hachés avec BCrypt, jamais en clair. Il y a deux rôles, joueur et administrateur. Le compte administrateur est créé au démarrage si les variables `ADMIN_USERNAME` et `ADMIN_PASSWORD` sont définies.
+
 ## Ce qui est prévu
 
 Le jeu suivra la chronologie réelle en cinq chapitres :
@@ -78,7 +91,7 @@ Avancement :
 
 Frontend : React, TypeScript, Vite, Tailwind CSS, SVG et Motion pour les animations, Vitest et Testing Library pour les tests.
 
-Backend : Java 21, Spring Boot 4, PostgreSQL 17 avec Flyway, JUnit 5 et Testcontainers.
+Backend : Java 21, Spring Boot 4, Spring Security avec des jetons JWT, PostgreSQL 17 avec Flyway, JUnit 5 et Testcontainers.
 
 GitHub Actions lance les tests à chaque push et met le site en ligne sur GitHub Pages à chaque modification de `main`.
 
@@ -88,7 +101,9 @@ GitHub Actions lance les tests à chaque push et met le site en ligne sur GitHub
 biuro-szyfrow/
 ├── backend/          API Spring Boot
 │   └── src/main/java/pl/biuroszyfrow/
-│       └── enigma/   Moteur Enigma en Java
+│       ├── account/  Comptes, connexion et rôles
+│       ├── enigma/   Moteur Enigma en Java
+│       └── security/ Configuration de Spring Security et des jetons
 ├── frontend/         Site React
 │   └── src/
 │       ├── enigma/   Moteur Enigma
@@ -140,4 +155,4 @@ cd backend
 ./mvnw verify
 ```
 
-Les tests du backend démarrent une vraie base PostgreSQL avec Testcontainers : Docker doit être lancé. GitHub Actions lance les deux suites de tests à chaque push.
+Les tests du backend démarrent une vraie base PostgreSQL avec Testcontainers : Docker doit être lancé. En production, la variable `JWT_SECRET` doit contenir une clé secrète d'au moins 32 caractères : la valeur par défaut ne sert qu'en développement. GitHub Actions lance les deux suites de tests à chaque push.
