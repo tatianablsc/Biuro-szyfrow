@@ -1,4 +1,7 @@
+import { useState } from 'react'
+import { DialogueBar } from '../dialogue/DialogueBar'
 import type { ChapterInfo } from '../story/chapters'
+import { CHAPTER_INTROS } from '../story/dialogues'
 
 interface ChapterScreenProps {
   chapter: ChapterInfo
@@ -6,8 +9,12 @@ interface ChapterScreenProps {
 }
 
 export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
+  const intro = CHAPTER_INTROS[chapter.number]
+  const [talking, setTalking] = useState(Boolean(intro))
+
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 py-12">
+    <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 pt-40 pb-12">
+      {talking && intro && <DialogueBar lines={intro} onDone={() => setTalking(false)} />}
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xs tracking-[0.4em] text-polish-red uppercase">
@@ -23,7 +30,15 @@ export function ChapterScreen({ chapter, onBack }: ChapterScreenProps) {
         <p className="text-xs tracking-[0.3em] text-ink/60 uppercase">Archives du Biuro Szyfrów</p>
         <p className="font-display mt-4 leading-relaxed">{chapter.historyMd}</p>
       </article>
+      {!talking && intro && (
+        <button type="button" onClick={() => setTalking(true)} className="self-start text-sm text-paper/60 underline-offset-4 hover:underline">
+          Revoir le dialogue
+        </button>
+      )}
       <p className="text-sm text-paper/60">Les énigmes de ce chapitre arrivent bientôt.</p>
+      <p className="text-xs text-paper/40">
+        Simplification pour le jeu : les dialogues sont imaginés. Les personnes et les faits qu&apos;ils racontent sont réels.
+      </p>
     </div>
   )
 }
