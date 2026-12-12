@@ -4,16 +4,28 @@ Jeu web sur le cassage d'Enigma par les mathématiciens polonais : on prend en m
 
 Projet personnel, Bachelor informatique, ECE.
 
+## Aperçu
+
+<p align="center">
+  <img src="docs/captures/machine.jpg" width="720" alt="La machine Enigma du bac à sable" />
+</p>
+
 ## La machine
 
-La machine Enigma est dessinée en SVG et réagit à chaque frappe.
+La première partie du jeu est un bac à sable : une machine Enigma complète, dessinée en SVG, avec laquelle on chiffre et déchiffre ses propres messages.
 
 | Partie | Ce qu'on peut faire |
 |---|---|
-| **Rotors** | Les tourner avec les flèches. Ils avancent à chaque frappe, avec le double pas du rotor du milieu. |
+| **Rotors** | Choisir les trois rotors parmi I à V, les tourner avec les flèches et régler les anneaux. Les rotors avancent à chaque frappe, avec le double pas du rotor du milieu. |
+| **Réflecteur** | Choisir le réflecteur A, B ou C. |
 | **Clavier et lampes** | Taper sur le clavier de l'ordinateur ou cliquer sur les touches. La lampe reste allumée tant que la touche est enfoncée. |
-| **Tableau de connexions** | Brancher un câble en cliquant sur deux prises, le débrancher en cliquant sur l'une d'elles. |
+| **Tableau de connexions** | Brancher jusqu'à 13 câbles en cliquant sur deux prises, ou les écrire (`AM FI NV`). |
 | **Trajet du courant** | Voir la lettre à chaque étape : tableau, trois rotors, réflecteur, puis le retour jusqu'à la lampe. |
+| **Message** | Les touches frappées et les lampes allumées, par groupes de cinq lettres. On peut aussi faire passer un texte entier d'un coup. |
+
+Deux réglages sont prêts à charger : une machine de base, et le réglage d'exemple du manuel d'utilisation allemand de 1930, avec son message chiffré à déchiffrer.
+
+Sous la machine, des fiches expliquent le contexte historique. Chaque fiche indique s'il s'agit d'un fait historique ou d'une simplification faite pour le jeu (par exemple, les rotors de l'Enigma I portaient des nombres de 01 à 26 : le jeu affiche des lettres par défaut, avec un bouton pour passer aux nombres).
 
 ## Le moteur Enigma
 
@@ -69,7 +81,7 @@ biuro-szyfrow/
 ├── frontend/         Site React
 │   └── src/
 │       ├── enigma/   Moteur Enigma
-│       └── machine/  Machine en SVG
+│       └── machine/  Machine en SVG et bac à sable
 ├── test-vectors/     Messages de référence communs aux deux moteurs
 └── docker-compose.yml
 ```
@@ -85,8 +97,8 @@ biuro-szyfrow/
 1. Récupérer le dépôt :
 
    ```bash
-   git clone https://github.com/tatianablsc/biuro-szyfrow.git
-   cd biuro-szyfrow
+   git clone https://github.com/tatianablsc/Biuro-szyfrow.git
+   cd Biuro-szyfrow
    ```
 
 2. Lancer le frontend, puis ouvrir http://localhost:5173 :
