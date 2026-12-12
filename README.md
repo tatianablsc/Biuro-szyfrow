@@ -12,9 +12,15 @@ Le jeu est en ligne : https://tatianablsc.github.io/Biuro-szyfrow/
   <img src="docs/captures/machine.jpg" width="720" alt="La machine Enigma du bac à sable" />
 </p>
 
+## Le mode histoire
+
+Le jeu s'ouvre sur un menu principal : mode histoire ou bac à sable. Chaque chapitre commence par un écran noir avec son numéro et sa période, puis un document d'archive raconte le contexte. Les chapitres 1 et 2 sont en cours de construction, les chapitres 3 à 5 arriveront ensuite.
+
+Les chapitres sont chargés depuis l'API si la variable `VITE_API_URL` est définie. Sinon, le site utilise une copie intégrée, ce qui permet de jouer sans backend.
+
 ## La machine
 
-La première partie du jeu est un bac à sable : une machine Enigma complète, dessinée en SVG, avec laquelle on chiffre et déchiffre ses propres messages.
+Le bac à sable est une machine Enigma complète, dessinée en SVG, avec laquelle on chiffre et déchiffre ses propres messages.
 
 | Partie | Ce qu'on peut faire |
 |---|---|
